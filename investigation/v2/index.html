@@ -9,9 +9,9 @@ section{background:white;border:1px solid #dce6eb;border-radius:16px;padding:22p
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:16px}footer>div{flex-wrap:wrap;gap:6px}#status{flex-basis:100%}button{flex:auto;padding:10px}h2{flex-wrap:wrap;font-size:17px}nav a{font-size:13px;padding:5px 9px}input,select{font-size:16px}main{padding-bottom:180px}}@media(max-width:530px){.grid{grid-template-columns:1fr;gap:12px}#s3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#s3 label{display:flex;flex-direction:column;justify-content:space-between}#s3 input,#s3 select{font-size:14px}header{padding:18px 0}small{margin:0}}
 [hidden]{display:none!important}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav a{text-align:center;border-radius:10px;display:grid;place-items:center}nav .on{background:#10364b;color:white}h2{flex-wrap:wrap}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.tools button{padding:9px 18px}button.secondary{background:white;color:#075f5d;border:1px solid #95bab7}.line{background:#f3f8f9;padding:14px;border-radius:11px;border:1px solid #dbebeb}.line .grid{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.line .tools{margin:0 0 8px;justify-content:space-between}.line button{font-size:13px;padding:4px 10px}.tip{background:#e3f4f1;border-right:4px solid #218279;padding:11px 15px;border-radius:8px;margin-bottom:14px}#guide{color:#225367;font-size:14px}#s3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}#actions{justify-content:space-between}input[readonly]{background:#edf3f6}label:has(select:focus),label:has(input:focus){color:#00756d}
 @media(max-width:680px){nav{grid-template-columns:1fr 1fr}#s3 .grid{grid-template-columns:1fr}#s3 label{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}#s3 .line label{display:block}#actions button{flex:1}header p{font-size:13px}}
-#virus{background:#e2f7f3;color:#075f5d;font-weight:bold;border-color:#339b91}form>.tip:first-child{font-weight:bold}#s3 .sub{font-size:16px}</style></head><body>
+#virus{background:#e2f7f3;color:#075f5d;font-weight:bold;border-color:#339b91}form>.tip:first-child{font-weight:bold}#s3 .sub{font-size:16px}.linkage{background:#f2f9f8;border:1px solid #b9dcd7;border-radius:12px;padding:16px}.linkage h3{margin:0 0 12px;font-size:17px;color:#075f5d}.linkage .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.linkage p{margin:10px 0 0;color:#335973;font-size:14px}.linkage select{background-color:white}@media(max-width:760px){.linkage .grid{grid-template-columns:1fr}.linkage{padding:12px}}</style></head><body>
 <header><div><b>برنامج الكبد الفيروسي　 /　 التقصي الميداني · مساران ب وج</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>نموذج لحالة واحدة. تبقى الإجابات في هذه الصفحة حتى إغلاقها أو تحديثها. حمّل الملف قبل المغادرة.</p></div></header>
-<main><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة</a><a href="#s3">التعرضات</a><a href="#s4">المتابعة</a></nav>
+<main><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة</a><a href="#s3">التعرضات</a><a href="#s4">المتابعة والربط بالعلاج</a></nav>
 <form id="caseForm" autocomplete="off" spellcheck="false"></form>
 <p>ملف Excel يحتوي على بيانات صحية ورقم الهوية. احفظه في موقع آمن معتمد لدى الجهة، وتجنب مجلدات المزامنة السحابية.</p></main>
 <footer><div><span id="status" role="status">التصدير محلي على جهازك. لا تُرسل الإجابات إلى الموقع.</span><button id="clear" type="button">مسح الحقول</button><button id="download" type="button">تحميل ملف Excel ↓</button></div></footer>
@@ -56,6 +56,27 @@ const types='نقل دم أو مشتقاته|إجراء جراحي أو طبي|�
 for(const t of types.split('|'))risks.push(add(t,yn+'|رفض الإفصاح|لم يُقيّم|لا ينطبق','risk'+risks.length));
 add('تحديد التعرض الآخر','text','',true);
 section('المتابعة والإجراءات الميدانية');
+const followGrid=grid,linkBox=node('div',grid,'','full linkage'),beforeLink=fields.length;
+node('h3',linkBox,'الربط بالعلاج  ·  اختياري');
+grid=node('div',linkBox,'','grid');
+const stages=['لم تتم الإحالة','أُحيل وبانتظار موعد','حُدّد الموعد','لم يحضر الموعد','حضر وبانتظار قرار الطبيب','متابعة دون دواء بقرار الطبيب','وُصف العلاج ولم يبدأ','استلم الدواء ولم يبدأ','بدأ الدواء فعليًا','أكمل العلاج','انقطع بعد بدء العلاج','تعذّر التحقق'];
+add('حالة الربط بالعلاج',stages.join('|'),'linkStage',true);
+add('مصدر معلومة الربط','السجل الطبي|تأكيد الفريق المعالج|إفادة المريض|إفادة ولي الأمر|سجل الإحالات|غير متاح');
+add('تاريخ تحديث الربط',dt);
+add('المنشأة المحال إليها أو المعالجة');
+add('تاريخ الإحالة',dt);
+add('تاريخ الموعد المحدد',dt);
+add('تاريخ حضور العيادة',dt);
+add('تاريخ استلام الدواء',dt);
+add('تاريخ أول جرعة',dt);
+add('اسم الدواء إن عُرف');
+add('سبب التأخر أو تعذّر التحقق','انتظار موعد|انتظار التقييم الطبي|انتظار صرف الدواء|عدم الحضور|تعذّر التواصل|رفض العلاج|صعوبة الوصول|تحويل إلى جهة أخرى|المعلومة غير متاحة|أخرى');
+add('تفاصيل السبب');
+add('ملاحظة الربط بالعلاج','text','',true);
+const linkFields=fields.slice(beforeLink);
+const linkNote=node('p',linkBox);linkNote.setAttribute('role','status');
+grid=followGrid;
+node('div',grid,'خطة المتابعة','full sub');
 add('الإجراء القادم','إعادة الاتصال|زيارة ميدانية|تحديث رقم التواصل|استكمال المقابلة|متابعة المخالطين|متابعة الإحالة|لا يوجد|أخرى');add('تاريخ المتابعة القادمة',dt);add('المسؤول عن المتابعة');add('ملاحظات المتابعة');
 add('توثيق مخالطين رغم تعذر المقابلة','نعم|لا');const mark=node('div',grid,'حصر المخالطين','full sub');add('طريقة تسجيل المخالطين','أعداد إجمالية|سجل لكل مخالط');
 add('نوع المخالطة','+منزلية|زوج أو زوجة|شريك جنسي|تعرض مباشر للدم|مشاركة أدوات ملوثة|انتقال محتمل من الأم للطفل|مشاركة أدوات الحقن|أخرى');add('مخالطة أخرى');add('حالة الحصر','مكتمل|جارٍ|لا يوجد مخالطون|تعذّر الحصر|لا ينطبق');add('مرجع سجل المخالطين');
@@ -129,8 +150,27 @@ function setRoute(){
  routeLabel.textContent=virus?(b?'التهاب الكبد ب  •  HBV':'التهاب الكبد ج  •  HCV')+(saved.has(b?'ج':'ب')?'  |  يُصدَّر المسار الحالي فقط. تعود إجابات المسار الآخر عند اختياره قبل مسح النموذج.':''):'اختر الفيروس في بيانات البلاغ لعرض أسئلة التقصي المناسبة.';
  mark.textContent=b?'حصر المخالطين • ب  |  المخالطون المنزليون والزوج أو الزوجة وغيرهم':'حصر المخالطين • ج  |  تُعدّ نتائج الفحوص الإيجابية حسب الفحص المسجّل، ولا تعني وحدها وجود عدوى نشطة';
 }
+function linkage(){
+ const state=stages.indexOf(value('حالة الربط بالعلاج')),active=state>=0,started=[8,9,10].includes(state);
+ const reason=[0,1,2,3,4,6,7,10,11].includes(state);
+ for(const f of linkFields.slice(1))show(f.title,active);
+ show('تاريخ الإحالة',state>0&&state!==11);
+ show('تاريخ الموعد المحدد',[2,3].includes(state));
+ show('تاريخ حضور العيادة',state>=4&&state<=10);
+ show('تاريخ استلام الدواء',started||state===7);
+ show('تاريخ أول جرعة',started);
+ show('اسم الدواء إن عُرف',started||state===6||state===7);
+ show('سبب التأخر أو تعذّر التحقق',reason);
+ show('تفاصيل السبب',reason&&value('سبب التأخر أو تعذّر التحقق')==='أخرى');
+ const src=value('مصدر معلومة الربط');
+ linkNote.textContent=!active?'يمكن ترك القسم فارغًا وتحميل الملف. اختر آخر مرحلة معروفة إن توفرت المعلومة.':
+ started?(['السجل الطبي','تأكيد الفريق المعالج'].includes(src)?'مصدر البدء طبي. سجّل تاريخ أول جرعة إن كان متاحًا.':['إفادة المريض','إفادة ولي الأمر'].includes(src)?'البدء بحسب الإفادة. سيظهر مصدرها في التقرير.':'بدء الدواء مسجّل دون تأكيد من الفريق المعالج أو السجل الطبي.'):
+ state===11?'حالة العلاج غير معلومة. يمكن تحديد خطوة التحقق التالية في خطة المتابعة.':
+ state===5?'متابعة طبية دون دواء بحسب قرار الطبيب.':
+ 'الإحالة والحضور واستلام الدواء مراحل منفصلة عن بدء أول جرعة.';
+}
 function refresh(){
- setRoute();
+ setRoute();linkage();
  const list=steps(),idx=list.indexOf(stage);
  sections.forEach((s,i)=>{s.hidden=i!==stage;navs[i].classList.toggle('on',stage===i);navs[i].hidden=!list.includes(i)});
  next.hidden=stage===3||!$('#virus').value;back.hidden=!stage;
@@ -220,17 +260,19 @@ function workbook(){
  return '<c r="'+ref+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}
  const sheet=(widths,rows)=>'<worksheet xmlns="'+ns+'"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'" ht="'+(i===0?36:48)+'" customHeight="1">'+r+'</row>').join('')+'</sheetData></worksheet>';
  let headers='',values='',rows=[['القسم','الحقل','الإجابة'].map((v,i)=>cell(col(i+1)+'1',v,1)).join('')];
- included.forEach((f,i)=>{let c=col(i+1),j=i+2,v=f.get();headers+=cell(c+'1',f.title,1);values+=cell(c+'2',v,2,f);rows.push(cell('A'+j,f.sectionName,4)+cell('B'+j,f.title,4)+cell('C'+j,v,2,f))});
+ included.forEach((f,i)=>{let c=col(i+1),j=i+2,v=f.get();headers+=cell(c+'1',f.title,1);values+=cell(c+'2',v,2,f);rows.push(cell('A'+j,linkFields.includes(f)?'الربط بالعلاج':f.sectionName,4)+cell('B'+j,f.title,4)+cell('C'+j,v,2,f))});
+ const summary=[field('رقم التقصي في حصن بلس'),field('الفيروس'),field('تاريخ البلاغ'),...linkFields,...['الإجراء القادم','تاريخ المتابعة القادمة','المسؤول عن المتابعة'].map(field)];
+ const treatment=[summary.map((f,i)=>cell(col(i+1)+'1',f.title,1)).join(''),summary.map((f,i)=>cell(col(i+1)+'2',f.get(),2,f)).join('')];
  const mapped=Object.entries(mapH);const bridge=[mapped.map(([k],i)=>cell(col(i+1)+'1',k,1)).join(''),mapped.map(([,t],i)=>cell(col(i+1)+'2',value(t),2,field(t))).join('')];
  const links=items=>'<Relationships xmlns="'+pack+'">'+items.map(([k,t],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+k+'" Target="'+t+'"/>').join('')+'</Relationships>';
  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
  return zip({
- '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+['workbook','styles','worksheets/sheet1','worksheets/sheet2','worksheets/sheet3','worksheets/sheet4','worksheets/sheet5','worksheets/sheet6'].map((p,i)=>'<Override PartName="/xl/'+p+'.xml" ContentType="'+mime+(['sheet.main','styles','worksheet','worksheet','worksheet','worksheet','worksheet','worksheet'][i])+'+xml"/>').join('')+'</Types>',
+ '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+['workbook','styles','worksheets/sheet1','worksheets/sheet2','worksheets/sheet3','worksheets/sheet4','worksheets/sheet5','worksheets/sheet6','worksheets/sheet7'].map((p,i)=>'<Override PartName="/xl/'+p+'.xml" ContentType="'+mime+(['sheet.main','styles','worksheet','worksheet','worksheet','worksheet','worksheet','worksheet','worksheet'][i])+'+xml"/>').join('')+'</Types>',
  '_rels/.rels':links([['officeDocument','xl/workbook.xml']]),
- 'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="بيانات الحالة" sheetId="1" r:id="rId1"/><sheet name="عرض التقصي" sheetId="2" r:id="rId2"/><sheet name="التواصل" sheetId="3" r:id="rId3"/><sheet name="المخالطون" sheetId="4" r:id="rId4"/><sheet name="التعرضات" sheetId="5" r:id="rId5"/><sheet name="حقول حصن" sheetId="6" r:id="rId6"/></sheets></workbook>',
- 'xl/_rels/workbook.xml.rels':links([['worksheet','worksheets/sheet1.xml'],['worksheet','worksheets/sheet2.xml'],['worksheet','worksheets/sheet3.xml'],['worksheet','worksheets/sheet4.xml'],['worksheet','worksheets/sheet5.xml'],['worksheet','worksheets/sheet6.xml'],['styles','styles.xml']]),
+ 'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="بيانات الحالة" sheetId="1" r:id="rId1"/><sheet name="عرض التقصي" sheetId="2" r:id="rId2"/><sheet name="التواصل" sheetId="3" r:id="rId3"/><sheet name="المخالطون" sheetId="4" r:id="rId4"/><sheet name="التعرضات" sheetId="5" r:id="rId5"/><sheet name="حقول حصن" sheetId="6" r:id="rId6"/><sheet name="الربط بالعلاج" sheetId="7" r:id="rId7"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':links([['worksheet','worksheets/sheet1.xml'],['worksheet','worksheets/sheet2.xml'],['worksheet','worksheets/sheet3.xml'],['worksheet','worksheets/sheet4.xml'],['worksheet','worksheets/sheet5.xml'],['worksheet','worksheets/sheet6.xml'],['worksheet','worksheets/sheet7.xml'],['styles','styles.xml']]),
  'xl/styles.xml':'<styleSheet xmlns="'+ns+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF116666"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF3F6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5">'+[0,0,0,164,0].map((n,i)=>'<xf numFmtId="'+n+'" fontId="'+(i===1?1:0)+'" fillId="'+(i===1?2:i===4?3:0)+'" borderId="0" xfId="0" applyFill="1" applyFont="1" applyAlignment="1" applyNumberFormat="1"><alignment horizontal="right" vertical="center" wrapText="1" readingOrder="2"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
- 'xl/worksheets/sheet1.xml':sheet(included.map(f=>f.controls[0].type==='checkbox'?60:29),[headers,values]),
+ 'xl/worksheets/sheet7.xml':sheet(summary.map(()=>35),treatment),'xl/worksheets/sheet1.xml':sheet(included.map(f=>f.controls[0].type==='checkbox'?60:29),[headers,values]),
  'xl/worksheets/sheet2.xml':sheet([39,36,66],rows),'xl/worksheets/sheet6.xml':sheet(mapped.map(()=>36),bridge),...Object.fromEntries(tableData().map((table,k)=>['xl/worksheets/sheet'+(k+3)+'.xml',sheet(table[0].map(()=>28),table.map((row,i)=>row.map((v,j)=>cell(col(j+1)+(i+1),v,i?2:1,k===1&&i>0&&j===2?{num:true}:undefined)).join('')))]))})
 }
 $('#download').onclick=()=>{
