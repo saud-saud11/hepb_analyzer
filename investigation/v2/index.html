@@ -9,12 +9,13 @@ section{background:white;border:1px solid #dce6eb;border-radius:16px;padding:22p
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:16px}footer>div{flex-wrap:wrap;gap:6px}#status{flex-basis:100%}button{flex:auto;padding:10px}h2{flex-wrap:wrap;font-size:17px}nav a{font-size:13px;padding:5px 9px}input,select{font-size:16px}main{padding-bottom:180px}}@media(max-width:530px){.grid{grid-template-columns:1fr;gap:12px}#s3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#s3 label{display:flex;flex-direction:column;justify-content:space-between}#s3 input,#s3 select{font-size:14px}header{padding:18px 0}small{margin:0}}
 [hidden]{display:none!important}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav a{text-align:center;border-radius:10px;display:grid;place-items:center}nav .on{background:#10364b;color:white}h2{flex-wrap:wrap}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.tools button{padding:9px 18px}button.secondary{background:white;color:#075f5d;border:1px solid #95bab7}.line{background:#f3f8f9;padding:14px;border-radius:11px;border:1px solid #dbebeb}.line .grid{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.line .tools{margin:0 0 8px;justify-content:space-between}.line button{font-size:13px;padding:4px 10px}.tip{background:#e3f4f1;border-right:4px solid #218279;padding:11px 15px;border-radius:8px;margin-bottom:14px}#guide{color:#225367;font-size:14px}#s3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}#actions{justify-content:space-between}input[readonly]{background:#edf3f6}label:has(select:focus),label:has(input:focus){color:#00756d}
 @media(max-width:680px){nav{grid-template-columns:1fr 1fr}#s3 .grid{grid-template-columns:1fr}#s3 label{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}#s3 .line label{display:block}#actions button{flex:1}header p{font-size:13px}}
-#virus{background:#e2f7f3;color:#075f5d;font-weight:bold;border-color:#339b91}form>.tip:first-child{font-weight:bold}#s3 .sub{font-size:16px}.linkage{background:#f2f9f8;border:1px solid #b9dcd7;border-radius:12px;padding:16px}.linkage h3{margin:0 0 12px;font-size:17px;color:#075f5d}.linkage .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.linkage p{margin:10px 0 0;color:#335973;font-size:14px}.linkage select{background-color:white}@media(max-width:760px){.linkage .grid{grid-template-columns:1fr}.linkage{padding:12px}}</style></head><body>
-<header><div><b>برنامج الكبد الفيروسي　 /　 التقصي الميداني · مساران ب وج</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>نموذج لحالة واحدة. تبقى الإجابات في هذه الصفحة حتى إغلاقها أو تحديثها. حمّل الملف قبل المغادرة.</p></div></header>
-<main><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة</a><a href="#s3">التعرضات</a><a href="#s4">المتابعة والربط بالعلاج</a></nav>
+#virus{background:#e2f7f3;color:#075f5d;font-weight:bold;border-color:#339b91}form>.tip:first-child{font-weight:bold}#s3 .sub{font-size:16px}.linkage{background:#f2f9f8;border:1px solid #b9dcd7;border-radius:12px;padding:16px}.linkage h3{margin:0 0 12px;font-size:17px;color:#075f5d}.linkage .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.linkage p{margin:10px 0 0;color:#335973;font-size:14px}.linkage select{background-color:white}@media(max-width:760px){.linkage .grid{grid-template-columns:1fr}.linkage{padding:12px}} .session{background:white;margin:14px 0;padding:15px;border:1px solid #d2e4e4;border-radius:14px}.qrow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.qrow span,.qrow strong{flex:1}.loader{position:relative;background:#e4f3f3;color:#075f5d;padding:10px;border-radius:8px;overflow:hidden}.loader input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}#pending{max-height:230px;overflow:auto}#pending .qrow{border-top:1px solid #eee;margin-top:6px;padding:6px}#pending button,#problems button{font-size:13px;padding:5px 9px;margin:3px}#importNote{color:#526878;font-size:13px;margin-top:7px}progress{width:100%;accent-color:#057f78}button:disabled{opacity:.5;cursor:default}#enqueue{background:#174a61}footer button{padding:10px 14px}@media(max-width:670px){footer button{padding:9px 5px;font-size:13px}.qrow strong{flex-basis:100%}main{padding-bottom:220px}} </style></head><body>
+<header><div><b>برنامج الكبد الفيروسي　 /　 التقصي الميداني · مساران ب وج</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>يمكن استكمال ملف سابق أو جمع عدة حالات مؤقتًا. تبقى الإجابات في هذه الصفحة حتى إغلاقها أو تحديثها. حمّل الملف قبل المغادرة.</p></div></header>
+<main><div class="session"><div class="qrow"><strong id="size"></strong><label class="loader">استكمال من Excel<input id="resume" type="file" multiple accept=".xlsx"></label><button id="exportAll">تحميل الجلسة Excel</button><button id="wipe" class="secondary">مسح الجلسة</button></div><div id="importNote" role="status">ملفات التقصي المصدّرة فقط. تُمسح الجلسة عند الإغلاق أو التحديث.</div><div id="pending"></div></div>
+<details id="quality" class="session" hidden><summary id="score"></summary><progress id="meter" max="100"></progress><p>فحص داخلي إرشادي. يستبعد الربط بالعلاج والحقول غير المنطبقة. اضغط على الملاحظة للانتقال إلى الحقل.</p><div id="problems"></div></details><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة</a><a href="#s3">التعرضات</a><a href="#s4">المتابعة والربط بالعلاج</a></nav>
 <form id="caseForm" autocomplete="off" spellcheck="false"></form>
 <p>ملف Excel يحتوي على بيانات صحية ورقم الهوية. احفظه في موقع آمن معتمد لدى الجهة، وتجنب مجلدات المزامنة السحابية.</p></main>
-<footer><div><span id="status" role="status">التصدير محلي على جهازك. لا تُرسل الإجابات إلى الموقع.</span><button id="clear" type="button">مسح الحقول</button><button id="download" type="button">تحميل ملف Excel ↓</button></div></footer>
+<footer><div><span id="status" role="status">التصدير محلي على جهازك. لا تُرسل الإجابات إلى الموقع.</span><button id="clear" type="button">مسح الحقول</button><button id="enqueue">إضافة للجلسة</button><button id="download" type="button">تحميل الحالة</button></div></footer>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), form=$('#caseForm'), statusBox=$('#status'), fields=[], risks=[], groups=[];
@@ -88,7 +89,7 @@ let dirty=false;
 function progress(){const visible=risks.filter(x=>!x.disabled);$('#counter').textContent='الإجابات المسجّلة  '+visible.filter(x=>x.value).length+' / '+visible.length}
 form.oninput=e=>{dirty=true;progress();statusBox.textContent='تعديلات غير محمّلة • البيانات داخل الصفحة فقط'};
 form.onchange=e=>{progress();const x=e.target;if(x.type==='checkbox'&&x.checked&&x.closest('fieldset').firstChild.textContent==='الأعراض'){for(const y of x.closest('fieldset').querySelectorAll('input'))if(x!==y&&[x.value,y.value].some(v=>['لا توجد','غير معلومة'].includes(v)))y.checked=false}};
-progress();function reset(){form.reset();hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
+progress();function reset(){form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
 $('#clear').onclick=()=>{if(confirm('مسح جميع بيانات الحالة من الصفحة؟ لن تتأثر الملفات التي سبق تحميلها.')){reset();scrollTo(0,0)}};
 const field=t=>fields.find(f=>f.title===t), value=t=>field(t).get(),result=()=>value('نتيجة التواصل');
 const sections=Array.from(form.querySelectorAll('section')),navs=Array.from(document.querySelectorAll('nav a'));
@@ -111,7 +112,7 @@ function repeat(title,names,defs,parent,auto=false){
  names.forEach((name,i)=>{add(name,defs[i]);row.items.push(fields.pop())});grid=old;rows.push(row);
  if(!auto)button(top,'إزالة',()=>{if(row.items.some(f=>f.get())&&!confirm('إزالة هذا السجل؟'))return;panel.remove();rows.splice(rows.indexOf(row),1);rows.forEach((r,i)=>r.panel.querySelector('b').textContent=title+' • '+(i+1));dirty=true;refresh()});
  return row}
- if(auto)append();else button(host,'＋ إضافة '+title,()=>{append();refresh()});
+ pool.append=append;if(auto)append();else button(host,'＋ إضافة '+title,()=>{append();refresh()});
  return pool
 }
 const inside=i=>sections[i].querySelector('.grid');
@@ -235,8 +236,8 @@ button(imp,'نقل بيانات الحالة',importRow);
 form.addEventListener('change',refresh);form.addEventListener('input',refresh);
 refresh();
 
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
-window.addEventListener('pagehide',reset);
+window.addEventListener('beforeunload',e=>{if(dirty||unsent){e.preventDefault();e.returnValue=true}});
+window.addEventListener('pagehide',()=>{batch.length=0;unsent=false;fresh()});
 // Standalone XLSX writer. ZIP entries are stored without compression.
 function zip(files){
  const enc=new TextEncoder(),parts=[],dir=[];let off=0,dl=0;
@@ -249,9 +250,7 @@ function zip(files){
  parts.push(head,data);dir.push(record);off+=head.length+data.length;dl+=record.length}
  return new Blob([...parts,...dir,b([80,75,5,6,...le(0),...s(dir.length),...s(dir.length),...le(dl),...le(off),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
 }
-function workbook(){
- const omit=$('#virus').value==='ب'?['علاج سابق لالتهاب الكبد ج','سنة إتمام علاج ج إن عُرفت','تعرض للدم بعد العلاج السابق',...types.split('|').slice(14)]:['لقاح التهاب الكبد ب','مصدر توثيق لقاح ب','إحالة الحامل إلى الجهة المعنية',...types.split('|').slice(12,14)];
- const included=fields.filter(f=>!omit.includes(f.title));
+function workbook(items=[snapshot()]){
  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pack='http://schemas.openxmlformats.org/package/2006/relationships';
  const esc=v=>String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/_x[0-9a-f]{4}_/gi,t=>'_x005F_'+t.slice(1)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const col=n=>n>26?col(Math.floor((n-1)/26))+col((n-1)%26+1):String.fromCharCode(64+n);
@@ -259,11 +258,21 @@ function workbook(){
  if(v&&f?.date&&v>='1900-03-01')return '<c r="'+ref+'" s="3"><v>'+(Date.parse(v+'T00:00:00Z')/86400000+25569)+'</v></c>';
  return '<c r="'+ref+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}
  const sheet=(widths,rows)=>'<worksheet xmlns="'+ns+'"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'" ht="'+(i===0?36:48)+'" customHeight="1">'+r+'</row>').join('')+'</sheetData></worksheet>';
- let headers='',values='',rows=[['القسم','الحقل','الإجابة'].map((v,i)=>cell(col(i+1)+'1',v,1)).join('')];
- included.forEach((f,i)=>{let c=col(i+1),j=i+2,v=f.get();headers+=cell(c+'1',f.title,1);values+=cell(c+'2',v,2,f);rows.push(cell('A'+j,linkFields.includes(f)?'الربط بالعلاج':f.sectionName,4)+cell('B'+j,f.title,4)+cell('C'+j,v,2,f))});
- const summary=[field('رقم التقصي في حصن بلس'),field('الفيروس'),field('تاريخ البلاغ'),...linkFields,...['الإجراء القادم','تاريخ المتابعة القادمة','المسؤول عن المتابعة'].map(field)];
- const treatment=[summary.map((f,i)=>cell(col(i+1)+'1',f.title,1)).join(''),summary.map((f,i)=>cell(col(i+1)+'2',f.get(),2,f)).join('')];
- const mapped=Object.entries(mapH);const bridge=[mapped.map(([k],i)=>cell(col(i+1)+'1',k,1)).join(''),mapped.map(([,t],i)=>cell(col(i+1)+'2',value(t),2,field(t))).join('')];
+ const codes=items.map((r,i)=>'R'+(i+1));
+ const typeOf=t=>fields.find(f=>f.title===t)||{num:t==='عمر المخالط بالسنوات',date:['تاريخ الفحص','التاريخ'].includes(t)};
+ const matrix=(headers,arr)=>sheet(headers.map(t=>t==='الإجابة'?60:30),[headers.map((t,i)=>cell(col(i+1)+'1',t,1)).join(''),...arr.map((obj,j)=>headers.map((t,i)=>cell(col(i+1)+(j+2),seq(obj[t]),2,typeOf(t))).join(''))]);
+ const titleList=fields.map(f=>f.title), single=items.length===1;
+ const caseCols=single?titleList.filter(k=>items[0].d[V]==='ب'?!['علاج سابق لالتهاب الكبد ج','سنة إتمام علاج ج إن عُرفت','تعرض للدم بعد العلاج السابق',...riskList.slice(14)].includes(k):!['لقاح التهاب الكبد ب','مصدر توثيق لقاح ب','إحالة الحامل إلى الجهة المعنية',...riskList.slice(12,14)].includes(k)):titleList;
+ const main=items.map((r,i)=>({...r.d,[KEY]:codes[i]}));
+ const detail=(prop,names)=>matrix([KEY,'رقم التقصي',V,...names],items.flatMap((r,i)=>{
+ const arr=r[prop].slice(),d=r.d;
+ if(prop==='calls'&&d[CALL])arr.push(Object.fromEntries(calls.names.map((k,j)=>[k,d[['تاريخ التواصل','وقت التواصل','وسيلة التواصل',CALL,'تفاصيل التواصل الأخرى'][j]]])));
+ return arr.map(row=>({...row,[KEY]:codes[i],'رقم التقصي':d[INV],[V]:d[V]}))}));
+ const sheets=[matrix([...caseCols,KEY],main),
+ matrix([KEY,'القسم','الحقل','الإجابة'],main.flatMap(d=>fields.filter(f=>caseCols.includes(f.title)&&(single||d[f.title])).map(f=>({[KEY]:d[KEY],'القسم':linkFields.includes(f)?'الربط بالعلاج':f.sectionName,'الحقل':f.title,'الإجابة':d[f.title]})))),
+ detail('calls',calls.names),detail('contacts',[...new Set(items.flatMap(r=>r.d[V]==='ب'?contactsB.names:contactsC.names))]),detail('exposures',['العامل',...details[0].names]),
+ matrix(Object.keys(mapH),main.map(d=>Object.fromEntries(Object.entries(mapH).map(([k,v])=>[k,d[v]])))),
+ matrix([KEY,INV,V,DATE,...linkFields.map(f=>f.title),'الإجراء القادم',DUE,'المسؤول عن المتابعة'],main)];
  const links=items=>'<Relationships xmlns="'+pack+'">'+items.map(([k,t],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+k+'" Target="'+t+'"/>').join('')+'</Relationships>';
  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
  return zip({
@@ -272,10 +281,9 @@ function workbook(){
  'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="بيانات الحالة" sheetId="1" r:id="rId1"/><sheet name="عرض التقصي" sheetId="2" r:id="rId2"/><sheet name="التواصل" sheetId="3" r:id="rId3"/><sheet name="المخالطون" sheetId="4" r:id="rId4"/><sheet name="التعرضات" sheetId="5" r:id="rId5"/><sheet name="حقول حصن" sheetId="6" r:id="rId6"/><sheet name="الربط بالعلاج" sheetId="7" r:id="rId7"/></sheets></workbook>',
  'xl/_rels/workbook.xml.rels':links([['worksheet','worksheets/sheet1.xml'],['worksheet','worksheets/sheet2.xml'],['worksheet','worksheets/sheet3.xml'],['worksheet','worksheets/sheet4.xml'],['worksheet','worksheets/sheet5.xml'],['worksheet','worksheets/sheet6.xml'],['worksheet','worksheets/sheet7.xml'],['styles','styles.xml']]),
  'xl/styles.xml':'<styleSheet xmlns="'+ns+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF116666"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF3F6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5">'+[0,0,0,164,0].map((n,i)=>'<xf numFmtId="'+n+'" fontId="'+(i===1?1:0)+'" fillId="'+(i===1?2:i===4?3:0)+'" borderId="0" xfId="0" applyFill="1" applyFont="1" applyAlignment="1" applyNumberFormat="1"><alignment horizontal="right" vertical="center" wrapText="1" readingOrder="2"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
- 'xl/worksheets/sheet7.xml':sheet(summary.map(()=>35),treatment),'xl/worksheets/sheet1.xml':sheet(included.map(f=>f.controls[0].type==='checkbox'?60:29),[headers,values]),
- 'xl/worksheets/sheet2.xml':sheet([39,36,66],rows),'xl/worksheets/sheet6.xml':sheet(mapped.map(()=>36),bridge),...Object.fromEntries(tableData().map((table,k)=>['xl/worksheets/sheet'+(k+3)+'.xml',sheet(table[0].map(()=>28),table.map((row,i)=>row.map((v,j)=>cell(col(j+1)+(i+1),v,i?2:1,k===1&&i>0&&j===2?{num:true}:undefined)).join('')))]))})
+ ...Object.fromEntries(sheets.map((v,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',v]))})
 }
-$('#download').onclick=()=>{
+function canExport(){
  if(!$('#virus').value){jump(0);statusBox.textContent='اختر نوع الفيروس أولًا لتحديد نموذج التصدير.';$('#virus').focus();return}
  const invalid=Array.from(form.elements).find(x=>x.willValidate&&!x.validity.valid);if(invalid){jump(sections.indexOf(invalid.closest('section')));invalid.reportValidity();return}
  if(!fields.some(f=>f.get())&&!records(calls).length&&!records(contacts).length){statusBox.textContent='النموذج فارغ. أدخل بيانات الحالة قبل التحميل.';$('#inv').focus();return}
@@ -294,6 +302,141 @@ $('#download').onclick=()=>{
  for(let [a,b] of [['n1','n0'],['n2','n0'],['n3','n2']]){let x=$('#'+a),y=$('#'+b);if(!x.disabled&&x.value&&y.value&&+x.value>+y.value)warnings.push(x.parentElement.textContent+' أكبر من '+y.parentElement.textContent)}
  if(!failed()&&details.some(p=>!p.host.hidden&&!records(p).length))warnings.push('هناك تعرض مسجل بنعم دون تفاصيل.');
  if(warnings.length&&!confirm(warnings.join('\n')+'\nمتابعة التحميل بالبيانات الحالية؟'))return;
- try{const url=URL.createObjectURL(workbook()),a=node('a',document.body);a.href=url;a.download=($('#virus').value==='ب'?'HBV_':'HCV_')+new Date().toISOString().replace(/\D/g,'').slice(0,17)+'.xlsx';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);dirty=false;statusBox.textContent='بدأ تحميل Excel. تحقق من الملف قبل مسح الحقول.'}catch(e){statusBox.textContent='تعذّر إنشاء الملف. احتفظ بالصفحة مفتوحة وحاول مجددًا.'}
+ return true
+}
+const INV='رقم التقصي في حصن بلس',V='الفيروس',ID='رقم الهوية',ORG='الجهة المسؤولة',WHO='اسم المراقب الميداني',DATE='تاريخ البلاغ',LINK='حالة الربط بالعلاج',CALL='نتيجة التواصل',TOTAL='المخالطون دون تكرار',SCREEN='المفحوصون',POS='النتائج الإيجابية',DUE='تاريخ المتابعة القادمة';
+const KEY='معرّف السجل',seq=x=>String(x??'').trim(),recordKey=r=>/^INV[0-9]+$/.test(r.d[INV])&&['ب','ج'].includes(r.d[V])?r.d[V]+'-'+r.d[INV]:'';
+const blocked=d=>['لا رد','رقم غير صحيح','رفض المقابلة'].includes(d[CALL]);
+function assess(r){
+ const d=r.d,issues=[],req=[INV,V,DATE,'تاريخ بدء التقصي',ID,'اسم الحالة','رقم التواصل',ORG,WHO,'تاريخ التواصل',CALL],n=v=>seq(d[v])!=='';
+ const hit=(test,title,why)=>{if(test)issues.push([title,why])};
+ if(blocked(d)){req.push('الإجراء القادم');if(d['الإجراء القادم']!=='لا يوجد')req.push(DUE)}
+ else{
+ req.push('الجنس','الجنسية','سبب الفحص','الأعراض','مصادر البيانات','حالة الحصر');
+ if(!n('تاريخ الميلاد'))req.push('العمر بالسنوات');
+ for(const t of riskList.filter((_,i)=>i<12||(d[V]==='ب'?i<14:i>=14))) {
+ req.push(t);hit(d[t]==='نعم'&&!r.exposures.some(a=>a['العامل']===t&&Object.values(a).some(x=>x&&x!==t)),t,'تعرّض دون تفاصيل')}
+ if(['مكتمل','جارٍ'].includes(d['حالة الحصر']))req.push(TOTAL,SCREEN);
+ if(d['الأعراض']&&!['لا توجد','غير معلومة'].includes(d['الأعراض']))req.push('تاريخ بدء الأعراض');
+ }
+ let done=0;for(const k of req){if(n(k)&&d[k]!=='لم يُقيّم')done++;else issues.push([k,n(k)?'لم يُقيّم':'غير مكتمل'])}
+ hit(n(INV)&&!/^INV\d+$/.test(d[INV]),INV,'صيغة غير صحيحة');
+ hit(n(ID)&&(/وطنية|إقامة|مواطن|مقيم/.test(d['نوع الهوية']||'')||!d['نوع الهوية'])&&!/^[0-9]{10}$/.test(d[ID]),ID,'راجع طول الهوية ونوعها');
+ hit(n('رقم التواصل')&&!/^(?:05\d{8}|(?:\+|00)?9665\d{8}|0\d{9})$/.test(d['رقم التواصل'].replace(/[\s-]/g,'')),'رقم التواصل','تحقق من صيغة الرقم');
+ for(const [a,b] of [['تاريخ بدء التقصي',DATE],['تاريخ التواصل','تاريخ الميلاد'],[DATE,'تاريخ الميلاد'],['تاريخ حضور العيادة','تاريخ الإحالة']])hit(n(a)&&n(b)&&d[a]<d[b],a,'يسبق '+b);
+ for(const [a,b] of [[SCREEN,TOTAL],[POS,SCREEN],['المحالون للتقييم',TOTAL]])hit(n(a)&&n(b)&&+d[a]>+d[b],a,'العدد أكبر من '+b);
+ if(d[LINK]&&/بدأ الدواء فعليًا|أكمل العلاج|انقطع بعد/.test(d[LINK]))hit(!n('اسم الدواء إن عُرف')||!n('تاريخ أول جرعة'),LINK,'يمكن استكمال اسم الدواء وتاريخ الجرعة عند توفرهما');
+ hit(d['طريقة تسجيل المخالطين']==='سجل لكل مخالط'&&r.contacts.some(x=>!x['اسم المخالط']||!seq(x['عمر المخالط بالسنوات'])),'طريقة تسجيل المخالطين','راجع أسماء المخالطين وأعمارهم');
+ return {score:Math.round(done*100/req.length),done,total:req.length,issues}
+}
+function unxml(x){return x.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|apos|quot);/gi,(_,k)=>k.startsWith('#')?String.fromCodePoint(k[1]==='x'?parseInt(k.slice(2),16):Number(k.slice(1))):({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[k]).replace(/_x005F_(x[\da-f]{4}_)/gi,'_$1')}
+const attr=(s,k)=>unxml(s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"'))?.[1]||'');
+async function readBook(file){
+ if(file.size>32*1024*1024)throw Error('حجم الملف يتجاوز 32 ميغابايت');
+ const arr=new Uint8Array(await file.arrayBuffer()),view=new DataView(arr.buffer),u=i=>view.getUint16(i,true),l=i=>view.getUint32(i,true),dec=new TextDecoder();
+ let end=arr.length-22;while(end>=0&&l(end)!==0x06054b50)end--;
+ if(end<0)throw Error('اختر ملف xlsx غير محمي بكلمة مرور');
+ const files=new Map();let ptr=l(end+16),budget=96000000;
+ for(let i=0;i<u(end+10);i++){
+ if(l(ptr)!==0x02014b50)throw Error('فهرس Excel تالف');
+ let name=dec.decode(arr.subarray(ptr+46,ptr+46+u(ptr+28))),offset=l(ptr+42),method=u(ptr+10),size=l(ptr+20),out=l(ptr+24);
+ ptr+=46+u(ptr+28)+u(ptr+30)+u(ptr+32);
+ if(!/^xl\/(workbook\.xml|_rels\/workbook\.xml.rels|sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/.test(name))continue;
+ if((budget-=out)<0)throw Error('بيانات الملف كبيرة جدًا');
+ const start=offset+30+u(offset+26)+u(offset+28);let bytes=arr.subarray(start,start+size);
+ if(method===8){const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();let tmp=new Uint8Array(out),p=0;for(;;){let {value,done}=await reader.read();if(done)break;tmp.set(value,p);p+=value.length}bytes=tmp.subarray(0,p)}
+ if(bytes.length!==out||![0,8].includes(method))throw Error('صيغة ضغط غير مدعومة');
+ files.set(name,dec.decode(bytes))}
+ const strings=s=>Array.from(s.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g),m=>unxml(m[1])).join('');
+ const ss=Array.from((files.get('xl/sharedStrings.xml')||'').matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g),m=>strings(m[1]));
+ const rel=new Map();for(const m of (files.get('xl/_rels/workbook.xml.rels')||'').matchAll(/<Relationship\s[^>]+>/g))rel.set(attr(m[0],'Id'),attr(m[0],'Target').replace(/^\/xl\//,''));
+ const tables={};
+ for(const m of (files.get('xl/workbook.xml')||'').matchAll(/<sheet\s[^>]+>/g)){
+ let title=attr(m[0],'name');if(!['بيانات الحالة','التواصل','المخالطون','التعرضات'].includes(title))continue;
+ const xml=files.get('xl/'+rel.get(attr(m[0],'r:id')))||'';let headers=null;tables[title]=[];
+ for(const match of xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+ let cells={};for(const cm of match[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+ const key=attr(cm[1],'r').replace(/\d/g,''),t=attr(cm[1],'t'),body=cm[2]||'',raw=body.match(/<v[^>]*>([^<]*)<\/v>/)?.[1]||'';
+ let val=t==='inlineStr'?strings(body):t==='s'?(ss[+raw]||''):unxml(raw);
+ if(headers&&(!t||t==='n')&&val&&+val>0&&+val<150000&&/^تاريخ/.test(headers[key]))val=new Date(Math.round((+val-25569)*86400000)).toISOString().slice(0,10);
+ if(headers&&headers[key]==='الوقت'&&val!==''&&+val>=0&&+val<1)val=new Date(Math.round(val*86400000)).toISOString().slice(11,16);
+ if(val!=='')cells[key]=val}
+ if(!Object.keys(cells).length)continue;
+ if(!headers){headers=cells;continue}
+ const obj=Object.create(null);for(let [key,name] of Object.entries(headers))if(cells[key]!==undefined)obj[name]=seq(cells[key]);
+ if(Object.keys(obj).length)tables[title].push(obj)
+ }}
+ const rows=tables['بيانات الحالة'];if(!rows?.length)throw Error('لا توجد ورقة بيانات الحالة. اختر مخرجات الاستمارة.');
+ return rows.map((d,i)=>{
+ if(!['ب','ج'].includes(d[V]))throw Error('نوع الفيروس غير محدد في الصف '+(i+2));
+ const code=d[KEY];delete d[KEY];if(d[INV])d[INV]=d[INV].toUpperCase();
+ const children=name=>(tables[name]||[]).filter(x=>code?x[KEY]===code:rows.length===1||x['رقم التقصي']===d[INV]).map(x=>{const a={...x};delete a[KEY];delete a['رقم التقصي'];delete a[V];return a});
+ const calls=children('التواصل');if(d[CALL]&&calls.at(-1)?.['النتيجة']===d[CALL]&&seq(calls.at(-1)['التاريخ'])===seq(d['تاريخ التواصل']))calls.pop();
+ return {d,calls,contacts:children('المخالطون'),exposures:children('التعرضات')}
+ })
+}
+const riskList=types.split('|'),batch=[];
+let editing=-1,unsent=false;
+function snapshot(){
+ const obj=([heads,...rows])=>rows.map(row=>Object.fromEntries(heads.slice(1).map((k,i)=>[k,row[i+1]]).filter(p=>seq(p[1]))));
+ const [callsData,people,ex]=tableData().map(obj);if(result())callsData.pop();
+ const d=Object.fromEntries(fields.map(f=>[f.title,f.get()]).filter(p=>seq(p[1])));
+ return {d,calls:callsData,contacts:people,exposures:ex}
+}
+function putField(f,v){
+ if(!f||!seq(v))return;
+ const x=f.controls[0];if(x.type==='checkbox'){for(const y of f.controls)y.checked=String(v).split('، ').includes(y.value);return}
+ if(x.options&&![...x.options].some(o=>o.value===v)){let o=new Option(v,v);o.dataset.extra='yes';x.add(o)}
+ x.value=x.id==='inv'||x.id==='prev'?String(v).replace(/^INV/i,''):v;
+}
+function fillCase(r){
+ reset();$('#virus').value=r.d[V];refresh();
+ fields.forEach(f=>putField(f,r.d[f.title]));
+ for(const [p,arr] of [[calls,r.calls],[contacts,r.contacts]])for(const a of arr){
+ const row=p.append();row.items.forEach(f=>putField(f,a[f.title]??(f.title==='فحص HBsAg'||f.title==='حالة الفحص الموثق'?a['الفحص']:'')))}
+ for(const a of r.exposures){const row=details.find(p=>p.title===a['العامل'])?.rows[0];if(row)row.items.forEach(f=>putField(f,a[f.title]))}
+ refresh();checkQuality();dirty=false
+}
+function checkQuality(){
+ const q=assess(snapshot()),box=$('#quality');box.hidden=!value(V);
+ $('#score').textContent='اكتمال الحقول الأساسية  '+q.score+'%  •  '+q.done+' من '+q.total+'   |   ملاحظات للمراجعة  '+q.issues.length;
+ $('#meter').value=q.score;
+ let a=$('#problems');a.replaceChildren();
+ for(const [t,why] of q.issues){const f=field(t);if(!f)continue;
+ button(a,t+' — '+why,()=>{let i=groups.indexOf(f.sectionName);if(steps().includes(i)){jump(i);f.controls[0].focus()}},'secondary')}
+ if(!q.issues.length)node('span',a,'لا توجد ملاحظات ضمن الفحوص الحالية.')
+}
+function fresh(){editing=-1;reset();checkQuality();listQueue();scrollTo(0,0)}
+function listQueue(){
+ const box=$('#pending');box.replaceChildren();$('#size').textContent='حالات الجلسة ('+batch.length+')';
+ $('#exportAll').disabled=!batch.length;$('#wipe').hidden=!batch.length;$('#enqueue').textContent=editing<0?'إضافة للجلسة':'تحديث الحالة';
+ batch.forEach((r,i)=>{let row=node('div',box,'','qrow');node('span',row,(i+1)+' · '+r.d[V]+' · '+(r.d[INV]||'رقم غير مكتمل')+' · '+assess(r).score+'%'+(i===editing?' • قيد التحرير':''));
+ button(row,'فتح',()=>{if(dirty&&!confirm('تجاهل تعديلات الاستمارة المفتوحة؟'))return;editing=i;fillCase(r);listQueue();jump(0);statusBox.textContent='عدّل الحالة ثم اختر تحديث الحالة.'});
+ button(row,'إزالة',()=>{if(confirm('إزالة هذه الحالة من الجلسة؟')){batch.splice(i,1);if(editing===i)fresh();else if(i<editing)editing--;listQueue();unsent=batch.length>0}})})
+}
+function enqueue(){
+ if(!canExport())return false;let r=snapshot(),key=recordKey(r),idx=batch.findIndex(x=>key&&recordKey(x)===key);
+ if(editing>=0&&idx>=0&&idx!==editing){alert('الرقم والفيروس موجودان في سجل آخر. راجع رقم التقصي.');return false}
+ if(idx>=0&&idx!==editing){if(batch[idx].d[ID]&&r.d[ID]&&batch[idx].d[ID]!==r.d[ID]){alert('تعارض الهوية لنفس رقم التقصي.');return false}if(!confirm('تحديث السجل الموجود لنفس رقم التقصي والفيروس؟'))return false}
+ if(editing>=0)batch[editing]=r;else if(idx>=0)batch[idx]=r;else batch.push(r);
+ unsent=true;fresh();statusBox.textContent='أُضيفت الحالة مؤقتًا. حمّل ملف الجلسة قبل الإغلاق.';return true
+}
+function downloadBook(items,all){
+ const url=URL.createObjectURL(workbook(items)),a=node('a',document.body);a.href=url;a.download=(all?'Hepatitis_Batch_':items[0].d[V]==='ب'?'HBV_':'HCV_')+new Date().toISOString().replace(/\D/g,'').slice(0,17)+'.xlsx';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);statusBox.textContent='بدأ التحميل. تحقق من الملف قبل المسح.'
+}
+$('#enqueue').onclick=enqueue;
+$('#download').onclick=()=>{if(canExport()){downloadBook([snapshot()],false);if(editing<0)dirty=false}};
+$('#exportAll').onclick=()=>{if((dirty||$('#virus').value&&editing<0)&&(!confirm('إضافة التعديلات الحالية إلى الجلسة قبل التحميل؟')||!enqueue()))return;if(batch.length){downloadBook(batch,true);unsent=false}};
+$('#clear').onclick=()=>{if(confirm('مسح الاستمارة المفتوحة فقط؟ تبقى حالات الجلسة.'))fresh()};
+$('#wipe').onclick=()=>{if(confirm('مسح الجلسة والاستمارة المفتوحة؟ تأكد من تنزيل الملف أولًا.')){batch.length=0;unsent=false;fresh()}};
+$('#resume').onchange=async e=>{
+ const input=e.target,files=[...input.files];input.value='';let added=0,repeats=0,errors=[];
+ for(const file of files){try{const list=await readBook(file);
+ for(const r of list){let k=recordKey(r);if(k&&batch.some(x=>recordKey(x)===k)){repeats++;continue}batch.push(r);added++}
+ }catch(err){errors.push(file.name+' • '+err.message)}}
+ if(added===1&&batch.length===1&&!dirty&&!$('#virus').value){editing=0;fillCase(batch[0])}
+ listQueue();$('#importNote').textContent='أُدرج '+added+' • متكرر لم يُستبدل '+repeats+(errors.length?' • '+errors.join(' | '):'')+(added>1?' • اختر فتح بجوار الحالة.':'');
 };
+form.addEventListener('input',checkQuality);form.addEventListener('change',checkQuality);form.addEventListener('click',()=>setTimeout(checkQuality,10));
+listQueue();checkQuality();
 </script></body></html>
