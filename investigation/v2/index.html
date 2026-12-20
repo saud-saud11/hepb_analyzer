@@ -9,13 +9,33 @@ section{background:white;border:1px solid #dce6eb;border-radius:16px;padding:22p
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:16px}footer>div{flex-wrap:wrap;gap:6px}#status{flex-basis:100%}button{flex:auto;padding:10px}h2{flex-wrap:wrap;font-size:17px}nav a{font-size:13px;padding:5px 9px}input,select{font-size:16px}main{padding-bottom:180px}}@media(max-width:530px){.grid{grid-template-columns:1fr;gap:12px}#s3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#s3 label{display:flex;flex-direction:column;justify-content:space-between}#s3 input,#s3 select{font-size:14px}header{padding:18px 0}small{margin:0}}
 [hidden]{display:none!important}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav a{text-align:center;border-radius:10px;display:grid;place-items:center}nav .on{background:#10364b;color:white}h2{flex-wrap:wrap}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.tools button{padding:9px 18px}button.secondary{background:white;color:#075f5d;border:1px solid #95bab7}.line{background:#f3f8f9;padding:14px;border-radius:11px;border:1px solid #dbebeb}.line .grid{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.line .tools{margin:0 0 8px;justify-content:space-between}.line button{font-size:13px;padding:4px 10px}.tip{background:#e3f4f1;border-right:4px solid #218279;padding:11px 15px;border-radius:8px;margin-bottom:14px}#guide{color:#225367;font-size:14px}#s3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}#actions{justify-content:space-between}input[readonly]{background:#edf3f6}label:has(select:focus),label:has(input:focus){color:#00756d}
 @media(max-width:680px){nav{grid-template-columns:1fr 1fr}#s3 .grid{grid-template-columns:1fr}#s3 label{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}#s3 .line label{display:block}#actions button{flex:1}header p{font-size:13px}}
-#virus{background:#e2f7f3;color:#075f5d;font-weight:bold;border-color:#339b91}form>.tip:first-child{font-weight:bold}#s3 .sub{font-size:16px}.linkage{background:#f2f9f8;border:1px solid #b9dcd7;border-radius:12px;padding:16px}.linkage h3{margin:0 0 12px;font-size:17px;color:#075f5d}.linkage .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.linkage p{margin:10px 0 0;color:#335973;font-size:14px}.linkage select{background-color:white}@media(max-width:760px){.linkage .grid{grid-template-columns:1fr}.linkage{padding:12px}} .session{background:white;margin:14px 0;padding:15px;border:1px solid #d2e4e4;border-radius:14px}.qrow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.qrow span,.qrow strong{flex:1}.loader{position:relative;background:#e4f3f3;color:#075f5d;padding:10px;border-radius:8px;overflow:hidden}.loader input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}#pending{max-height:230px;overflow:auto}#pending .qrow{border-top:1px solid #eee;margin-top:6px;padding:6px}#pending button,#problems button{font-size:13px;padding:5px 9px;margin:3px}#importNote{color:#526878;font-size:13px;margin-top:7px}progress{width:100%;accent-color:#057f78}button:disabled{opacity:.5;cursor:default}#enqueue{background:#174a61}footer button{padding:10px 14px}@media(max-width:670px){footer button{padding:9px 5px;font-size:13px}.qrow strong{flex-basis:100%}main{padding-bottom:220px}} </style></head><body>
-<header><div><b>برنامج الكبد الفيروسي　 /　 التقصي الميداني · مساران ب وج</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>يمكن استكمال ملف سابق أو جمع عدة حالات مؤقتًا. تبقى الإجابات في هذه الصفحة حتى إغلاقها أو تحديثها. حمّل الملف قبل المغادرة.</p></div></header>
-<main><div class="session"><div class="qrow"><strong id="size"></strong><label class="loader">استكمال من Excel<input id="resume" type="file" multiple accept=".xlsx"></label><button id="exportAll">تحميل الجلسة Excel</button><button id="wipe" class="secondary">مسح الجلسة</button></div><div id="importNote" role="status">ملفات التقصي المصدّرة فقط. تُمسح الجلسة عند الإغلاق أو التحديث.</div><div id="pending"></div></div>
+#virus{background:#e2f7f3;color:#075f5d;font-weight:bold;border-color:#339b91}form>.tip:first-child{font-weight:bold}#s3 .sub{font-size:16px}.linkage{background:#f2f9f8;border:1px solid #b9dcd7;border-radius:12px;padding:16px}.linkage h3{margin:0 0 12px;font-size:17px;color:#075f5d}.linkage .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.linkage p{margin:10px 0 0;color:#335973;font-size:14px}.linkage select{background-color:white}@media(max-width:760px){.linkage .grid{grid-template-columns:1fr}.linkage{padding:12px}} .session{background:white;margin:14px 0;padding:15px;border:1px solid #d2e4e4;border-radius:14px}.qrow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.qrow span,.qrow strong{flex:1}.loader{position:relative;background:#e4f3f3;color:#075f5d;padding:10px;border-radius:8px;overflow:hidden}.loader input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}#pending{max-height:230px;overflow:auto}#pending .qrow{border-top:1px solid #eee;margin-top:6px;padding:6px}#pending button,#problems button{font-size:13px;padding:5px 9px;margin:3px}#importNote{color:#526878;font-size:13px;margin-top:7px}progress{width:100%;accent-color:#057f78}button:disabled{opacity:.5;cursor:default}#enqueue{background:#174a61}footer button{padding:10px 14px}@media(max-width:670px){footer button{padding:9px 5px;font-size:13px}.qrow strong{flex-basis:100%}main{padding-bottom:220px}} :root{--brand:#00786d;--tint:#e0f6ef;--ink:#103448;--accent:#27dbad}body.cpath{--brand:#4857ac;--tint:#edf0ff;--accent:#adbaff}
+body{background:#f0f5f7;color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}main,header>div,footer>div{width:min(1150px,94%)}header{background:radial-gradient(circle at 6% 125%,#167e79,transparent 44%),linear-gradient(110deg,#103f56,#0c263e);position:relative;overflow:hidden;border:0;padding:24px 0 29px}header>div{position:relative}header h1{font-size:clamp(21px,2.6vw,31px);letter-spacing:-.45px}header p{max-width:74%;font-size:14px}header b{display:inline-flex;align-items:center;gap:10px;color:#abf8dc}header b:before{content:'';height:16px;width:16px;border:3px solid #7ef3d0;box-shadow:inset 0 0 0 4px #0c2e41;background:white;border-radius:50%}#orbit{position:absolute;left:0;top:50%;transform:translateY(-50%);width:23%;max-height:185px;pointer-events:none}.session,section,#pulse{border-radius:18px;border:1px solid #dce6eb;box-shadow:0 6px 24px #17374906}#workload{padding:12px 20px}#workload #importNote{font-size:13px;margin-top:5px}#workload .qrow{flex-wrap:wrap}#workload button,.loader{font-size:14px;padding:7px 14px;border-radius:10px}
+#sessionFilters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 0}#sessionFilters input{width:min(250px,100%)}#sessionFilters button.chosen,#pickRoute .chosen{background:var(--ink);color:white}#pending{max-height:240px;overflow:auto}
+#pulse{display:grid;grid-template-columns:1.16fr repeat(3,1fr);background:white;gap:10px;padding:13px;margin:15px 0}#pulse button{background:#f2f7f9;border:1px solid transparent;color:var(--ink);border-radius:13px;text-align:right;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:13px 17px;gap:4px;min-width:0;font-size:14px}#pulse button:hover{border-color:var(--brand);background:var(--tint)}#pulse button strong{font-size:17px;color:var(--brand)}#pulse small{font-size:12px;color:#466172}#pulse #openIssues{display:flex;flex-direction:row;align-items:center;gap:14px;background:#123950;color:white}#openIssues small{color:#cfe6eb}#pulse #gauge{display:grid;place-items:center;min-width:67px;width:67px;height:67px;border-radius:50%;isolation:isolate;position:relative;color:white;font-size:17px;direction:ltr}#gauge:before{content:'';position:absolute;inset:6px;border-radius:50%;background:#123950;z-index:-1}
+#pickRoute{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:white;padding:18px 22px;border-radius:18px;border:1px solid #d7e5e9}#pickRoute b{margin-inline-end:auto}#pickRoute button{padding:12px 23px;border-radius:11px;background:#e0f6ef;color:#006559}#pickRoute #goC{background:#e9ecff;color:#404f9d}#pickRoute button:hover{box-shadow:inset 0 0 0 2px currentColor}
+nav{gap:9px;counter-reset:steps;margin:15px 0}nav a{display:flex;gap:10px;justify-content:center;border-radius:14px;background:white;min-height:48px;padding:9px;font-size:14px;color:#28495c;border:1px solid #d8e6eb}nav a:before{content:attr(data-marker);font:700 12px "Segoe UI",sans-serif;background:var(--tint);color:var(--brand);border-radius:16px;padding:5px 8px}nav a.on{background:var(--brand);border-color:var(--brand)}nav a:after{content:attr(data-count);font-size:12px;opacity:.85}nav a:hover{box-shadow:0 3px 12px #12456114}
+#quality{margin:12px 0;font-size:14px}#quality[open]{border-color:var(--brand)}#quality progress{accent-color:var(--brand)}#problems button{font-size:13px;margin:3px;padding:6px 11px}#fixRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:9px 14px;background:var(--tint);border-radius:12px;font-size:14px}#fixRow button{font-size:14px;padding:6px 14px;margin-inline-start:auto;background:var(--brand)}
+h2 span{color:var(--brand);background:var(--tint)}input,select{border-radius:10px;border-color:#c7d6de;background:#fcfdfe;scroll-margin-block:120px}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #68d2c691;border-color:var(--brand)}label:focus-within,legend{color:var(--brand)}footer{z-index:10;background:#fffffff5;backdrop-filter:blur(14px)}footer #download,#actions button:not(.secondary){background:var(--brand)}footer #enqueue{background:var(--ink)}button,.loader,nav a{transition:box-shadow .16s,background-color .16s}#caseForm section{animation:arrive .2s ease-out}@keyframes arrive{from{opacity:.65;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){#caseForm section{animation:none}*{transition:none!important}}
+@media(max-width:960px){#pulse{grid-template-columns:repeat(2,minmax(0,1fr))}nav{grid-template-columns:repeat(2,1fr)}#pickRoute b{width:100%}#pickRoute button{flex:1}header p{max-width:100%}#orbit{display:none}}
+@media(max-width:600px){#pulse{padding:7px;gap:6px}#pulse button{padding:9px;font-size:13px}#pulse #openIssues{gap:7px;flex-direction:column}#pulse #gauge{width:54px;min-width:54px;height:54px;font-size:15px}#pulse button strong{font-size:14px}#pulse small{font-size:11px}#pickRoute{padding:13px;gap:6px}#pickRoute button{padding:10px 5px;font-size:14px}nav a{font-size:13px;gap:4px;flex-wrap:wrap;padding:6px}#workload{padding:10px}#status{font-size:12px}footer button{font-size:13px;padding:9px 6px}main{padding-bottom:220px}header{padding:17px 0}}
+#mini{border-radius:12px;color:var(--brand);background:var(--tint);padding:6px 12px;font-size:13px}#status{min-width:0}#pulse,#quality,nav{scroll-margin-top:12px}#workload #sessionFilters button.chosen{background:var(--ink);color:white}#sessionFilters button:not(.chosen){background:#eff5f6;color:#184052}#pulse #openIssues span{font-size:13px}#pulse #openIssues small{display:block;margin-top:3px}
+@media(max-width:850px){#mini{display:none}}@media(min-width:851px){footer>div{flex-wrap:wrap}#status{flex:1;overflow-wrap:anywhere}}
+</style></head><body>
+<header><div><svg id="orbit" viewBox="0 0 250 180" aria-hidden="true" fill="none" stroke="#94fbd9"><g opacity=".4"><circle cx="114" cy="90" r="78"/><circle cx="114" cy="90" r="60" stroke-dasharray="3 5"/><ellipse cx="114" cy="90" rx="110" ry="39" transform="rotate(-32 114 90)"/></g><g fill="#abffe1"><circle cx="48" cy="48" r="4"/><circle cx="166" cy="120" r="4"/><circle cx="206" cy="29" r="5"/></g><path stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M64 91h27l13-27 17 54 13-27h29"/></svg><b>مدار　 /　 التقصي الميداني</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>تُحفظ الإجابات مؤقتًا في هذه الصفحة. حمّل ملف Excel قبل إغلاقها أو تحديثها.</p></div></header>
+<main><div class="session" id="workload"><div class="qrow"><strong id="size"></strong><label class="loader">استكمال من Excel<input id="resume" type="file" multiple accept=".xlsx"></label><button id="exportAll">تحميل الجلسة Excel</button><button id="wipe" class="secondary">مسح الجلسة</button></div><div id="importNote" role="status">ملفات التقصي المصدّرة فقط. تُمسح الجلسة عند الإغلاق أو التحديث.</div><div id="sessionFilters" hidden><input type="search" autocomplete="off" id="findCase" aria-label="بحث برقم التقصي" placeholder="بحث برقم التقصي"><button class="secondary" id="session0">الكل</button><button class="secondary" id="session1">ب</button><button class="secondary" id="session2">ج</button><button class="secondary" id="session3">للمراجعة</button><small id="queueHint"></small></div><div id="pending"></div></div>
+<div id="pickRoute"><b>اختر المسار لعرض أسئلة التقصي المناسبة</b><button id="goB">الكبد ب　 HBV</button><button id="goC">الكبد ج　 HCV</button></div>
+<div id="pulse" hidden>
+<button id="openIssues" aria-controls="quality"><strong id="gauge"></strong><span>اكتمال البيانات<br><small id="qBrief"></small></span></button>
+<button id="openCall">التواصل<strong id="callBrief"></strong><small id="virusBrief"></small></button>
+<button id="openContacts">فحص المخالطين<strong id="coBrief"></strong><small id="coNote"></small></button>
+<button id="openLink">الربط بالعلاج<strong id="linkBrief"></strong><small>اختياري · عرض التفاصيل</small></button>
+</div>
+<div id="fixRow" hidden><b id="nextIssue"></b><button id="goIssue">انتقل إلى الحقل</button></div>
 <details id="quality" class="session" hidden><summary id="score"></summary><progress id="meter" max="100"></progress><p>فحص داخلي إرشادي. يستبعد الربط بالعلاج والحقول غير المنطبقة. اضغط على الملاحظة للانتقال إلى الحقل.</p><div id="problems"></div></details><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة</a><a href="#s3">التعرضات</a><a href="#s4">المتابعة والربط بالعلاج</a></nav>
 <form id="caseForm" autocomplete="off" spellcheck="false"></form>
 <p>ملف Excel يحتوي على بيانات صحية ورقم الهوية. احفظه في موقع آمن معتمد لدى الجهة، وتجنب مجلدات المزامنة السحابية.</p></main>
-<footer><div><span id="status" role="status">التصدير محلي على جهازك. لا تُرسل الإجابات إلى الموقع.</span><button id="clear" type="button">مسح الحقول</button><button id="enqueue">إضافة للجلسة</button><button id="download" type="button">تحميل الحالة</button></div></footer>
+<footer><div><button id="mini" hidden></button><span id="status" role="status">التصدير محلي على جهازك. لا تُرسل الإجابات إلى الموقع.</span><button id="clear" type="button">مسح الحقول</button><button id="enqueue">إضافة للجلسة</button><button id="download" type="button">تحميل الحالة</button></div></footer>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), form=$('#caseForm'), statusBox=$('#status'), fields=[], risks=[], groups=[];
@@ -98,7 +118,7 @@ function button(parent,txt,action,cls='secondary'){const b=node('button',parent,
 let stage=0;
 const failed=()=>['لا رد','رقم غير صحيح','رفض المقابلة'].includes(result());
 const steps=()=>!$('#virus').value?[0]:failed()?[0,3]:[0,1,2,3];
-function jump(i){stage=i;refresh();document.querySelector('nav').scrollIntoView({block:'start'})}
+function jump(i){stage=i;refresh();checkQuality();(window.innerWidth>=960&&value('الفيروس')?$('#pulse'):document.querySelector('nav')).scrollIntoView({block:'start'})}
 const back=button(toolsBar,'السابق',()=>jump(steps()[steps().indexOf(stage)-1]??0));
 const next=button(toolsBar,'التالي',()=>jump(steps()[steps().indexOf(stage)+1]??3),'');
 navs.forEach((a,i)=>a.onclick=e=>{e.preventDefault();jump(i)});
@@ -171,7 +191,7 @@ function linkage(){
  'الإحالة والحضور واستلام الدواء مراحل منفصلة عن بدء أول جرعة.';
 }
 function refresh(){
- setRoute();linkage();
+ setRoute();linkage();if(!steps().includes(stage))stage=0;
  const list=steps(),idx=list.indexOf(stage);
  sections.forEach((s,i)=>{s.hidden=i!==stage;navs[i].classList.toggle('on',stage===i);navs[i].hidden=!list.includes(i)});
  next.hidden=stage===3||!$('#virus').value;back.hidden=!stage;
@@ -286,7 +306,7 @@ function workbook(items=[snapshot()]){
 function canExport(){
  if(!$('#virus').value){jump(0);statusBox.textContent='اختر نوع الفيروس أولًا لتحديد نموذج التصدير.';$('#virus').focus();return}
  const invalid=Array.from(form.elements).find(x=>x.willValidate&&!x.validity.valid);if(invalid){jump(sections.indexOf(invalid.closest('section')));invalid.reportValidity();return}
- if(!fields.some(f=>f.get())&&!records(calls).length&&!records(contacts).length){statusBox.textContent='النموذج فارغ. أدخل بيانات الحالة قبل التحميل.';$('#inv').focus();return}
+ if(!fields.some(f=>f.get())&&!records(calls).length&&!records(contacts).length){statusBox.textContent='النموذج فارغ. أدخل بيانات الحالة قبل التحميل.';$('#inv').focus({preventScroll:true});return}
  const warnings=[];if(paste.value.trim()){jump(0);imp.open=true;hint.textContent='انقل صف البيانات أو امسح النص قبل تحميل الملف.';paste.focus();return}
  if(!result())warnings.push('لم تُحدّد نتيجة التواصل.');
  if(failed()&&!value('الإجراء القادم'))warnings.push('لا يوجد إجراء محدد لمتابعة الاتصال.');
@@ -397,22 +417,73 @@ function fillCase(r){
  for(const a of r.exposures){const row=details.find(p=>p.title===a['العامل'])?.rows[0];if(row)row.items.forEach(f=>putField(f,a[f.title]))}
  refresh();checkQuality();dirty=false
 }
+let queueView='all';
+const queueKeys=['all','ب','ج','review'];
+function browseQueue(k){
+ queueView=k;
+ if(k==='all')$('#findCase').value='';
+ listQueue()
+}
+function focusTitle(t){
+ const f=field(t);if(!f)return;
+ const i=groups.indexOf(f.sectionName);if(!steps().includes(i))return;
+ jump(i);
+ const ctrl=f.controls.find(x=>!x.disabled&&!x.parentElement?.hidden);
+ if(ctrl){ctrl.focus({preventScroll:true});ctrl.scrollIntoView({block:'center'})}
+}
+function pulse(r,q){
+ const d=r.d,v=d[V],on=!!v;
+ document.body.classList.toggle('cpath',v==='ج');
+ $('#mini').hidden=!on;$('#mini').textContent=v+'  ·  '+q.score+'% ↑';$('#mini').setAttribute('aria-label','عرض ملخص الحالة واكتمال الحقول '+q.score+'%');$('#pickRoute').hidden=on;$('#pulse').hidden=!on;
+ const issues=q.issues.filter(([t])=>{const f=field(t);return f&&!f.box.hidden&&steps().includes(groups.indexOf(f.sectionName))});
+ navs.forEach((a,i)=>{
+ const n=issues.filter(([t])=>field(t).sectionName===groups[i]).length;
+ a.setAttribute('data-marker',String(i+1).padStart(2,'0'));a.setAttribute('data-count',on?(n?'('+n+')':'✓'):'');
+ a.setAttribute('aria-label',a.textContent+(on?'، ملاحظات المراجعة '+n:''));a.setAttribute('aria-current',stage===i?'step':'false')
+ });
+ $('#fixRow').hidden=!on||!issues.length;
+ if(!on)return;
+ const target=issues.find(([t])=>groups.indexOf(field(t).sectionName)===stage)||issues[0];
+ if(target){$('#nextIssue').textContent='للمراجعة  ·  '+target[0]+' — '+target[1];$('#goIssue').onclick=()=>focusTitle(target[0])}
+ $('#gauge').textContent=q.score+'%';$('#gauge').style.background='conic-gradient(var(--accent) '+q.score+'%, #426176 0)';
+ $('#qBrief').textContent=q.done+' من '+q.total+' حقلًا';
+ $('#callBrief').textContent=d[CALL]||'لم تُسجّل النتيجة';$('#virusBrief').textContent='الكبد '+v+'  ·  '+(d[INV]||'رقم التقصي غير مسجل');
+ const n=seq(d[TOTAL]),s=seq(d[SCREEN]),both=n!==''&&s!=='',valid=both&&+n>=+s;
+ $('#coBrief').textContent=d['حالة الحصر']==='لا ينطبق'?'لا ينطبق':valid?+n===0?'لا يوجد مخالطون':s+' من '+n:both?'راجع الأعداد':n!==''?'المحصورون '+n:'لم يكتمل الحصر';
+ $('#coNote').textContent=valid&&+n>0?(+n>+s?'لم يوثّق فحص '+(+n- +s):'اكتمل توثيق الفحص'):'عرض بيانات الحصر';
+ $('#linkBrief').textContent=d[LINK]||'غير مسجل';
+}
+for(const [id,v] of [['goB','ب'],['goC','ج']])$('#'+id).onclick=()=>{$('#virus').value=v;$('#virus').dispatchEvent(new Event('input',{bubbles:true}));jump(0);checkQuality();$('#inv').focus()};
+$('#mini').onclick=()=>{$('#pulse').scrollIntoView({block:'start'})};
+$('#openIssues').onclick=()=>{const x=$('#quality');x.open=!x.open;if(x.open)x.scrollIntoView({block:'start'})};
+$('#openCall').onclick=()=>focusTitle(CALL);
+$('#openLink').onclick=()=>focusTitle(LINK);
+$('#openContacts').onclick=()=>focusTitle(field('حالة الحصر').box.hidden?'توثيق مخالطين رغم تعذر المقابلة':'حالة الحصر');
+queueKeys.forEach((k,i)=>$('#session'+i).onclick=()=>browseQueue(k));
+$('#findCase').oninput=listQueue;
+
 function checkQuality(){
- const q=assess(snapshot()),box=$('#quality');box.hidden=!value(V);
+ const r=snapshot(),q=assess(r),box=$('#quality');pulse(r,q);box.hidden=!value(V);
  $('#score').textContent='اكتمال الحقول الأساسية  '+q.score+'%  •  '+q.done+' من '+q.total+'   |   ملاحظات للمراجعة  '+q.issues.length;
  $('#meter').value=q.score;
  let a=$('#problems');a.replaceChildren();
  for(const [t,why] of q.issues){const f=field(t);if(!f)continue;
- button(a,t+' — '+why,()=>{let i=groups.indexOf(f.sectionName);if(steps().includes(i)){jump(i);f.controls[0].focus()}},'secondary')}
+ button(a,t+' — '+why,()=>focusTitle(t),'secondary')}
  if(!q.issues.length)node('span',a,'لا توجد ملاحظات ضمن الفحوص الحالية.')
 }
 function fresh(){editing=-1;reset();checkQuality();listQueue();scrollTo(0,0)}
 function listQueue(){
  const box=$('#pending');box.replaceChildren();$('#size').textContent='حالات الجلسة ('+batch.length+')';
  $('#exportAll').disabled=!batch.length;$('#wipe').hidden=!batch.length;$('#enqueue').textContent=editing<0?'إضافة للجلسة':'تحديث الحالة';
- batch.forEach((r,i)=>{let row=node('div',box,'','qrow');node('span',row,(i+1)+' · '+r.d[V]+' · '+(r.d[INV]||'رقم غير مكتمل')+' · '+assess(r).score+'%'+(i===editing?' • قيد التحرير':''));
+ $('#sessionFilters').hidden=!batch.length;
+ if(!batch.length){queueView='all';$('#findCase').value=''}
+ queueKeys.forEach((k,i)=>$('#session'+i).classList.toggle('chosen',k===queueView));
+ const term=digits($('#findCase').value).trim().toUpperCase();let matches=0;
+ batch.forEach((r,i)=>{if(!seq(r.d[INV]).toUpperCase().includes(term)||!(queueView==='all'||queueView===r.d[V]||queueView==='review'&&assess(r).issues.length))return;
+ matches++;let row=node('div',box,'','qrow');node('span',row,(i+1)+' · '+r.d[V]+' · '+(r.d[INV]||'رقم غير مكتمل')+' · '+assess(r).score+'%'+(i===editing?' • قيد التحرير':''));
  button(row,'فتح',()=>{if(dirty&&!confirm('تجاهل تعديلات الاستمارة المفتوحة؟'))return;editing=i;fillCase(r);listQueue();jump(0);statusBox.textContent='عدّل الحالة ثم اختر تحديث الحالة.'});
  button(row,'إزالة',()=>{if(confirm('إزالة هذه الحالة من الجلسة؟')){batch.splice(i,1);if(editing===i)fresh();else if(i<editing)editing--;listQueue();unsent=batch.length>0}})})
+ $('#queueHint').textContent='المعروض '+matches+' من '+batch.length+' · تحميل الجلسة يشمل جميع الحالات'
 }
 function enqueue(){
  if(!canExport())return false;let r=snapshot(),key=recordKey(r),idx=batch.findIndex(x=>key&&recordKey(x)===key);
