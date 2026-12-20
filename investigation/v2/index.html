@@ -90,7 +90,7 @@ function repeat(title,names,defs,parent,auto=false){
 }
 const inside=i=>sections[i].querySelector('.grid');
 const calls=repeat('محاولة تواصل سابقة',['التاريخ','الوقت','الوسيلة','النتيجة','ملاحظات'],['date','time','اتصال|زيارة|أخرى','لا رد|رفض المقابلة|رقم غير صحيح|تأجيل|تم التواصل|أخرى','text'],inside(0));
-const contacts=repeat('مخالط',['رمز المخالط','نوع المخالطة','آخر مخالطة','الإحالة للتقييم','الفحص','تاريخ الفحص','وضع لقاح ب','الإجراء القادم','موعد المتابعة'],['text','منزلية|زوجية أو جنسية|تعرض للدم|مشاركة أدوات ملوثة|أخرى','date',yn,'لم يفحص|بانتظار النتيجة|إيجابي|سلبي|غير معلوم','date','مكتمل|جزئي|لم يتلقَّ|غير معلوم|لا ينطبق','text','date'],inside(3));
+const contacts=repeat('مخالط',['اسم المخالط','عمر المخالط بالسنوات','نوع المخالطة','الإحالة للتقييم','الفحص','تاريخ الفحص','وضع لقاح ب','الإجراء القادم'],['text','count','منزلية|زوجية أو جنسية|تعرض للدم|مشاركة أدوات ملوثة|أخرى',yn,'لم يفحص|بانتظار النتيجة|إيجابي|سلبي|غير معلوم','date','مكتمل|جزئي|لم يتلقَّ|غير معلوم|لا ينطبق','text'],inside(3));
 inside(3).insertBefore(contacts.host,field('الإجراء المنفذ').box);
 const details=risks.map((x,i)=>repeat(types.split('|')[i],['التاريخ التقريبي','المكان أو المنشأة','صلة بحالات أخرى','ملاحظات'],['text','text',yn,'text'],inside(2),true));
 function show(t,b){const f=field(t);f.box.hidden=!b;f.controls.forEach(x=>x.disabled=!b)}
@@ -192,7 +192,7 @@ function workbook(){
  'xl/_rels/workbook.xml.rels':links([['worksheet','worksheets/sheet1.xml'],['worksheet','worksheets/sheet2.xml'],['worksheet','worksheets/sheet3.xml'],['worksheet','worksheets/sheet4.xml'],['worksheet','worksheets/sheet5.xml'],['worksheet','worksheets/sheet6.xml'],['styles','styles.xml']]),
  'xl/styles.xml':'<styleSheet xmlns="'+ns+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF116666"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF3F6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5">'+[0,0,0,164,0].map((n,i)=>'<xf numFmtId="'+n+'" fontId="'+(i===1?1:0)+'" fillId="'+(i===1?2:i===4?3:0)+'" borderId="0" xfId="0" applyFill="1" applyFont="1" applyAlignment="1" applyNumberFormat="1"><alignment horizontal="right" vertical="center" wrapText="1" readingOrder="2"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
  'xl/worksheets/sheet1.xml':sheet(fields.map(f=>f.controls[0].type==='checkbox'?60:29),[headers,values]),
- 'xl/worksheets/sheet2.xml':sheet([39,36,66],rows),'xl/worksheets/sheet6.xml':sheet(mapped.map(()=>36),bridge),...Object.fromEntries(tableData().map((table,k)=>['xl/worksheets/sheet'+(k+3)+'.xml',sheet(table[0].map(()=>28),table.map((row,i)=>row.map((v,j)=>cell(col(j+1)+(i+1),v,i?2:1)).join('')))]))})
+ 'xl/worksheets/sheet2.xml':sheet([39,36,66],rows),'xl/worksheets/sheet6.xml':sheet(mapped.map(()=>36),bridge),...Object.fromEntries(tableData().map((table,k)=>['xl/worksheets/sheet'+(k+3)+'.xml',sheet(table[0].map(()=>28),table.map((row,i)=>row.map((v,j)=>cell(col(j+1)+(i+1),v,i?2:1,k===1&&i>0&&j===2?{num:true}:undefined)).join('')))]))})
 }
 $('#download').onclick=()=>{
  const invalid=Array.from(form.elements).find(x=>x.willValidate&&!x.validity.valid);if(invalid){jump(sections.indexOf(invalid.closest('section')));invalid.reportValidity();return}
@@ -202,7 +202,7 @@ $('#download').onclick=()=>{
  if(failed()&&!value('الإجراء القادم'))warnings.push('لا يوجد إجراء محدد لمتابعة الاتصال.');
  if(failed()&&fields.some(f=>[groups[1],groups[2]].includes(f.sectionName)&&f.get()))warnings.push('توجد بيانات مقابلة سابقة ستبقى في الملف.');
  const codes=records(contacts).map(r=>r.items[0].get());
- if(new Set(codes).size!==codes.length||codes.includes(''))warnings.push('توجد رموز مخالطين مكررة أو فارغة. راجع الأعداد.');
+ if(new Set(codes).size!==codes.length||codes.includes(''))warnings.push('توجد أسماء مخالطين متطابقة أو فارغة. تحقق من السجلات.');
  if(!contacts.host.hidden&&!codes.length)warnings.push('لم يُضف أي مخالط إلى السجل الفردي.');
  if(contacts.host.hidden&&contacts.rows.some(r=>r.items.some(f=>f.get())))warnings.push('لن تُصدّر سجلات المخالطين المخفية في الوضع الحالي.');
  if(!$('#inv').value||!$('#identity').value||!$('#virus').value)warnings.push('بعض بيانات البلاغ الأساسية غير مكتملة.');
