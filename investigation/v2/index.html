@@ -150,13 +150,18 @@ input[type=date]::-webkit-date-and-time-value{direction:ltr;text-align:left}
 .dateFace.empty{color:#53697b;font:14px Tahoma,Arial,sans-serif}
 .dateWrap.keyEdit .dateFace{display:none}
 @media(forced-colors:active){.dateFace{display:none}}
+body:not(.byPhone) #caseForm h2 #callToggle{margin-inline-start:auto;padding:6px 12px;min-height:40px;flex:none;font-size:14px;background:white;color:var(--brand);border:1px solid #bfd3dc}
+#caseForm h2{gap:7px}
+#actions{justify-content:space-between}
+#actions button:last-child{margin-inline-start:auto}
+@media(max-width:560px){#caseForm h2{font-size:16px}body:not(.byPhone) #caseForm h2 #callToggle{font-size:13px;padding:5px 9px}#caseForm h2>span{font-size:14px;padding:3px 7px}}
 </style></head><body class="choosing">
 <header><div><svg id="orbit" viewBox="0 0 250 180" aria-hidden="true" fill="none" stroke="#94fbd9"><g opacity=".4"><circle cx="114" cy="90" r="78"/><circle cx="114" cy="90" r="60" stroke-dasharray="3 5"/><ellipse cx="114" cy="90" rx="110" ry="39" transform="rotate(-32 114 90)"/></g><g fill="#abffe1"><circle cx="48" cy="48" r="4"/><circle cx="166" cy="120" r="4"/><circle cx="206" cy="29" r="5"/></g><path stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M64 91h27l13-27 17 54 13-27h29"/></svg><b>مدار　 /　 التقصي الميداني</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي <span style="white-space:nowrap">(ب) و(ج)</span></h1></div></header>
 <main><div class="session" id="workload" hidden><div class="qrow"><strong id="size"></strong><label class="loader">استكمال من Excel<input id="resume" type="file" multiple accept=".xlsx"></label><button id="exportAll">تحميل الجلسة Excel</button><button id="wipe" class="secondary">مسح الجلسة</button></div><div id="importNote" role="status">ملفات التقصي المصدّرة فقط. تُمسح الجلسة عند الإغلاق أو التحديث.</div><div id="sessionFilters" hidden><input type="search" autocomplete="off" id="findCase" aria-label="بحث برقم التقصي" placeholder="بحث برقم التقصي"><button class="secondary" id="session0">الكل</button><button class="secondary" id="session1">ب</button><button class="secondary" id="session2">ج</button><button class="secondary" id="session3">للمراجعة</button><small id="queueHint"></small></div><div id="pending"></div></div>
 <div id="pickRoute" role="group" aria-labelledby="routeTitle">
 <h2 id="routeTitle">اختر نوع التهاب الكبد لبدء التقصي</h2>
 <button id="goB" type="button" aria-controls="caseForm" aria-pressed="false" aria-label="التهاب الكبد ب HBV"><span class="code" dir="ltr">HBV</span><span><span class="prefixText">التهاب </span>الكبد ب</span><span class="startRoute">ابدأ التقصي　←</span></button><button id="goC" type="button" aria-controls="caseForm" aria-pressed="false" aria-label="التهاب الكبد ج HCV"><span class="code" dir="ltr">HCV</span><span><span class="prefixText">التهاب </span>الكبد ج</span><span class="startRoute">ابدأ التقصي　←</span></button></div>
-<details id="overview"><summary>ملخص الحالة ومراجعة البيانات</summary>
+<details id="overview" hidden><summary>ملخص الحالة ومراجعة البيانات</summary>
 <div id="pulse" hidden>
 <button id="openIssues" aria-controls="quality"><strong id="gauge"></strong><span>اكتمال البيانات<br><small id="qBrief"></small></span></button>
 <button id="openCall">التواصل<strong id="callBrief"></strong><small id="virusBrief"></small></button>
@@ -165,14 +170,14 @@ input[type=date]::-webkit-date-and-time-value{direction:ltr;text-align:left}
 </div>
 <div hidden id="pregBar" aria-live="polite"><strong>الحمل الموثّق</strong><button id="case25" type="button">الحالة حامل</button><button id="contacts25" type="button"></button></div>
 <div id="fixRow" hidden><b id="nextIssue"></b><button id="goIssue">انتقل إلى الحقل</button></div>
-<details id="quality" class="session" hidden><summary id="score"></summary><progress id="meter" max="100"></progress><p>فحص داخلي إرشادي. يستبعد الربط بالعلاج والحقول غير المنطبقة. اضغط على الملاحظة للانتقال إلى الحقل.</p><div id="problems"></div></details></details><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة والفحوص</a><a href="#s3">التعرضات</a><a href="#s4">المخالطون والمتابعة</a></nav>
+<details id="quality" class="session" hidden><summary id="score"></summary><progress id="meter" max="100"></progress><p>فحص داخلي إرشادي. يستبعد الربط بالعلاج والحقول غير المنطبقة. اضغط على الملاحظة للانتقال إلى الحقل.</p><div id="problems"></div></details></details><nav hidden><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة والفحوص</a><a href="#s3">التعرضات</a><a href="#s4">المخالطون والمتابعة</a></nav>
 <form id="caseForm" autocomplete="off" spellcheck="false"></form>
 
 <section id="finish" hidden aria-labelledby="finishTitle">
 <div class="fileMark" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
 <b>الخطوة الأخيرة</b>
 <h2 id="finishTitle" tabindex="-1">تحميل ملف التقصي</h2>
-<p id="summaryCase"></p>
+<p id="summaryCase" hidden></p>
 <details id="reviewNotes" hidden><summary id="notesTitle"></summary><ul id="notesList"></ul></details>
 <button id="download" type="button">تحميل ملف Excel</button>
 <p id="receipt" role="status">احفظ الملف في مكان آمن على جهازك لاحتوائه على بيانات صحية.</p>
@@ -355,7 +360,7 @@ function button(parent,txt,action,cls='secondary'){const b=node('button',parent,
 let stage=0;
 const failed=()=>['لا رد','رقم غير صحيح','رفض المقابلة'].includes(result());
 const steps=()=>!$('#virus').value?[0]:failed()?[0,3]:[0,1,2,3];
-function jump(i){if(phone)phone=false;stage=i;refresh();checkQuality();document.querySelector('nav').scrollIntoView({block:'start'})}
+function jump(i){if(phone)phone=false;stage=i;refresh();checkQuality();sections[stage].scrollIntoView({block:'start'})}
 const back=button(toolsBar,'السابق',()=>jump(steps()[steps().indexOf(stage)-1]??0));
 const next=button(toolsBar,'التالي',()=>stage===3?showFinish():jump(steps()[steps().indexOf(stage)+1]??3),'');
 navs.forEach((a,i)=>a.onclick=e=>{e.preventDefault();jump(i)});
@@ -502,7 +507,7 @@ function refresh(){
  const list=steps(),idx=list.indexOf(stage);
  sections.forEach((s,i)=>{s.hidden=i!==stage;navs[i].classList.toggle('on',stage===i);navs[i].hidden=!list.includes(i)});
  next.hidden=!$('#virus').value;back.hidden=!stage;
- next.textContent=stage===3?'التالي • تحميل الإكسل':'التالي • '+(navs[list[idx+1]]?.textContent||'');
+ next.textContent=stage===3?'التالي • تحميل الإكسل':'التالي';
  msg.hidden=!failed();msg.textContent=failed()?'تعذّرت المقابلة. انتقل إلى خطة المتابعة بعد تسجيل محاولة التواصل.':'';
  for(const [t,b] of [['رقم التقصي السابق',value('التشخيص السابق')==='نعم'],['تفاصيل التواصل الأخرى',result()==='أخرى'],['مصدر بيانات آخر',value('مصادر البيانات').includes('أخرى')],['تاريخ الإبلاغ بالنتيجة',value('الإبلاغ بالنتيجة')==='تم'],['تاريخ موعد المتابعة',value('موعد المتابعة')==='محدد'],['سبب فحص آخر',value('سبب الفحص')==='آخر'],['تحديد الفئة عالية الخطورة',value('الفئة المستهدفة')==='عالية الخطورة'],['أعراض أخرى',value('الأعراض').includes('أخرى')],['تاريخ بدء الأعراض',!!value('الأعراض')&&!['لا توجد','غير معلومة'].includes(value('الأعراض'))],['تحديد التعرض الآخر',risks[11].value==='نعم'],['مخالطة أخرى',value('نوع المخالطة').includes('أخرى')],['إجراء آخر',value('الإجراء المنفذ').includes('آخر')]])show(t,b);
  details.forEach((p,i)=>p.host.hidden=risks[i].disabled||risks[i].value!=='نعم');
@@ -552,7 +557,7 @@ function tableData(){
  tables.forEach(t=>t[0][0]='رقم التقصي');return tables
 }
 const mapH={'Candidate NID':'رقم الهوية','Candidate Name':'اسم الحالة','Investigation':'رقم التقصي في حصن بلس','Creation Date':'تاريخ إنشاء التقصي في حصن','Report Date':'تاريخ البلاغ','Disease':'الفيروس','ReportingOrganizationSource':'الجهة المبلّغة','Reporting Organization Region':'منطقة البلاغ','Responsible Organization Source':'الجهة المسؤولة','DATEOFBIRTH':'تاريخ الميلاد','Age':'العمر بالسنوات','Gender':'الجنس','Nationality':'الجنسية','PHONENUMBER':'رقم التواصل','Sign Symptoms Date':'تاريخ بدء الأعراض','Risk Factor':'عامل الخطورة كما ورد في حصن','Risk Factor Date':'تاريخ عامل الخطورة في حصن','Sign Symptoms':'الأعراض كما وردت في حصن'};
-const startGrid=inside(0),imp=node('details',startGrid,'','full line');startGrid.insertBefore(imp,startGrid.firstChild);
+const startGrid=inside(0),imp=node('details',startGrid,'','full line');startGrid.insertBefore(imp,startGrid.querySelector('.sub'));
 node('summary',imp,'تعبئة من استخراج حصن • اختياري');node('p',imp,'الصق صف العناوين وصف حالة واحدة من Excel. تُملأ الحقول الفارغة وتُحدّث منطقة البلاغ الافتراضية من حصن. استخدم تواريخ بصيغة سنة-شهر-يوم.');
 const paste=node('textarea',imp);paste.placeholder='صف العناوين ثم صف البيانات';paste.dir='ltr';paste.autocomplete='off';paste.spellcheck=false;paste.style.cssText='width:100%;height:68px;border:1px solid #b9cfd2;border-radius:8px;padding:8px;margin:8px 0';
 const hint=node('p',imp);hint.setAttribute('role','status');
@@ -608,7 +613,7 @@ function itinerary(){
  return failed()?(value('توثيق مخالطين رغم تعذر المقابلة')==='نعم'?[0,1,9,7]:[0,1,9]):[0,1,2,3,4,5,6,7,8,9]
 }
 function stopPhone(){
- phone=false;refresh();checkQuality();document.querySelector('nav').scrollIntoView({block:'start'})
+ phone=false;refresh();checkQuality();sections[stage].scrollIntoView({block:'start'})
 }
 function startPhone(n){
  phone=true;card=itinerary().includes(n)?n:1;stage=cardStages[card];
@@ -620,10 +625,12 @@ function movePhone(by){
 }
 function paintPhone(){
  if(!$('#virus').value)phone=false;
- callPanel.hidden=!$('#virus').value;
+ callPanel.hidden=!phone;
+ const host=phone?callPanel:sections[stage].querySelector('h2');
+ if(callToggle.parentElement!==host)host.insertBefore(callToggle,phone?callText:null);
  document.body.classList.toggle('byPhone',phone);
  callToggle.setAttribute('aria-pressed',String(phone));
- callToggle.textContent=phone?'العرض الكامل':'وضع المقابلة الهاتفية';
+ callToggle.textContent=phone?'العرض الكامل':'مقابلة هاتفية';
  if(!phone){callText.textContent='';return}
  const route=itinerary(),idx=route.indexOf(card);
  field('توثيق مخالطين رغم تعذر المقابلة').box.dataset.part=9;
@@ -874,7 +881,7 @@ function pulse(r,q){
  a.setAttribute('data-marker',String(i+1).padStart(2,'0'));a.setAttribute('data-count',on?(n?'('+n+')':'✓'):'');
  a.setAttribute('aria-label',a.textContent+(on?'، ملاحظات المراجعة '+n:''));a.setAttribute('aria-current',stage===i?'step':'false')
  });
- $('#fixRow').hidden=!on||!issues.length;
+ $('#fixRow').hidden=true;
  const info=pregnancyInfo(r);
  $('#pregBar').hidden=!on||(!info.caseYes&&!info.contactYes);
  $('#case25').hidden=!info.caseYes;$('#case25').textContent='الحالة حامل'+(d['مرحلة الحمل']?' • '+d['مرحلة الحمل']:'');
