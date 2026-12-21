@@ -27,6 +27,70 @@ h2 span{color:var(--brand);background:var(--tint)}input,select{border-radius:10p
 .grid>.sub{border-top:1px solid #dae7eb;padding-top:12px;margin-top:5px}
 #s3 .line label{display:flex;flex-direction:column;align-items:stretch}
 @media(max-width:850px){input,select,textarea{font-size:16px;max-width:100%}input[type=date],input[type=time]{min-width:0;width:100%;display:block}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+.callPanel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;scroll-margin-top:7px}
+.callSwitch,.stamp{background:var(--tint);color:var(--brand);border:1px solid var(--brand);min-height:44px;padding:8px 13px;font-size:14px}
+.callSwitch:hover,.stamp:hover{background:var(--brand);color:white}
+.phoneKeys,.meterBar{display:none}
+.byPhone .callPanel{background:white;border:1px solid #cfdee5;padding:12px;border-radius:15px;position:sticky;top:0;z-index:6;box-shadow:0 4px 10px #1739520d}
+.byPhone .callSwitch{order:1;margin-inline-start:auto;font-size:13px}
+.callText{font-weight:700;color:var(--ink);font-size:16px}
+.byPhone .meterBar{order:2;display:block;width:100%;background:#e5eff4;height:5px;border-radius:5px}
+.meterBar i{display:block;background:var(--brand);height:100%;border-radius:5px}
+.byPhone .phoneKeys{display:flex;order:3;width:100%;gap:7px}
+.phoneKeys button{min-height:44px;padding:7px 10px;font-size:14px}
+#nextCard{background:var(--brand);flex:1}
+.byPhone .offCard,.byPhone #actions,.byPhone #caseForm>.tip,.byPhone section:not(#s3)>h2,.byPhone nav,.byPhone #pulse,.byPhone #fixRow,.byPhone #mini,.byPhone #workload,.byPhone #quality{display:none!important}
+.byPhone section{animation:none!important}
+.byPhone main{max-width:900px}
+.byPhone section>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.timePair{display:flex;align-items:stretch;gap:5px;margin-top:5px;min-width:0}
+.timePair input{flex:1;min-width:0;width:0;height:44px}
+.timePair .stamp{padding-inline:9px;flex:none}
+.choice{min-width:0;grid-column:span 2;font-weight:bold;font-size:14px}
+.strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.strip button.pick{flex:1 1 auto;background:#f6fafb;border:1px solid #bdd1da;color:var(--ink);min-height:44px;padding:6px 8px;font-size:14px;line-height:1.3}
+.strip button.pick[aria-pressed=true],.strip button.chosen{background:var(--brand);border-color:var(--brand);color:white}
+button.pick:focus-visible{outline-offset:1px}
+.riskInfo{font-size:13px;color:#446375;margin-bottom:14px}
+#s3>.grid{row-gap:6px}
+#s3 .risk{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,54%);align-items:center;gap:6px;padding:7px 10px;border-radius:10px;border:1px solid #dfebef}
+.risk:has([aria-pressed=true]){background:var(--tint)}
+.risk .strip{display:grid;grid-template-columns:1fr 1fr 1.45fr 1.4fr;margin:0}
+.risk .extra{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
+.risk .more:not(.chosen){color:var(--brand);border-style:dashed;background:white}
+#caseForm .line .choice,#caseForm .linkage .choice{grid-column:1/-1}
+#s3 .line .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contactExtra{background:white;border-radius:10px;padding:10px}
+.contactExtra summary{min-height:40px;line-height:2.2;font-size:14px}
+.contactExtra[open] summary{margin-bottom:9px}
+#caseForm .line input,#caseForm .line select{font-size:16px}
+#caseForm .line .tools button{min-height:40px}
+#caseForm .addPerson{width:100%;min-height:46px;border:1px dashed var(--brand);background:var(--tint);color:var(--brand)}
+@media(max-width:680px){
+ #s3 .risk{grid-template-columns:1fr;padding:9px}
+ .risk .strip button.pick{padding:4px 2px;font-size:13px}
+ .byPhone .callPanel{gap:7px;padding:9px}
+ .callText{font-size:14px;flex:1}
+ .byPhone .callSwitch{padding:6px 9px}
+ .byPhone .phoneKeys button{font-size:13px;padding:6px}
+ #s3 .line .grid{grid-template-columns:1fr}
+ #s3 .line label{display:block}
+ .byPhone section>.grid{grid-template-columns:minmax(0,1fr)}
+ .byPhone .choice{grid-column:1/-1}
+}
+@media(max-width:530px){.choice{grid-column:1/-1}.line .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:520px){.byPhone .callPanel{position:static}.byPhone footer #status{display:none}}
+#callToggle{flex:none}
+#callPanel:not([hidden]) #callToggle[aria-pressed=false]{width:100%;font-size:16px}
+.byPhone #caseForm{overflow-anchor:none;min-height:95vh}
+.byPhone #caseForm section{scroll-margin-top:160px}
+.byPhone #s3 h2 span{display:none}
+.byPhone #callPanel .phoneKeys button{flex:0 1 auto}
+.byPhone #callPanel .phoneKeys #nextCard{flex:1}
+.byPhone #callPanel .callText{font-size:15px}
+.byPhone #caseForm input,.byPhone #caseForm select,.byPhone #caseForm button.pick{scroll-margin-top:155px;scroll-margin-bottom:125px}
+@media(max-width:370px){.byPhone #callPanel .callText{font-size:13px}.byPhone #callPanel .callSwitch{font-size:12px}}
+@media(max-height:650px){.byPhone .callPanel{position:static}.byPhone #caseForm input,.byPhone #caseForm select,.byPhone #caseForm button.pick{scroll-margin-top:10px;scroll-margin-bottom:80px}}
 </style></head><body>
 <header><div><svg id="orbit" viewBox="0 0 250 180" aria-hidden="true" fill="none" stroke="#94fbd9"><g opacity=".4"><circle cx="114" cy="90" r="78"/><circle cx="114" cy="90" r="60" stroke-dasharray="3 5"/><ellipse cx="114" cy="90" rx="110" ry="39" transform="rotate(-32 114 90)"/></g><g fill="#abffe1"><circle cx="48" cy="48" r="4"/><circle cx="166" cy="120" r="4"/><circle cx="206" cy="29" r="5"/></g><path stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M64 91h27l13-27 17 54 13-27h29"/></svg><b>مدار　 /　 التقصي الميداني</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>تُحفظ الإجابات مؤقتًا في هذه الصفحة. حمّل ملف Excel قبل إغلاقها أو تحديثها.</p></div></header>
 <main><div class="session" id="workload"><div class="qrow"><strong id="size"></strong><label class="loader">استكمال من Excel<input id="resume" type="file" multiple accept=".xlsx"></label><button id="exportAll">تحميل الجلسة Excel</button><button id="wipe" class="secondary">مسح الجلسة</button></div><div id="importNote" role="status">ملفات التقصي المصدّرة فقط. تُمسح الجلسة عند الإغلاق أو التحديث.</div><div id="sessionFilters" hidden><input type="search" autocomplete="off" id="findCase" aria-label="بحث برقم التقصي" placeholder="بحث برقم التقصي"><button class="secondary" id="session0">الكل</button><button class="secondary" id="session1">ب</button><button class="secondary" id="session2">ج</button><button class="secondary" id="session3">للمراجعة</button><small id="queueHint"></small></div><div id="pending"></div></div>
@@ -50,9 +114,74 @@ let grid,sectionName;
 function node(tag,parent,txt,cls){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;parent.append(n);return n}
 function section(name){sectionName=name;groups.push(name);const s=node('section',form);s.id='s'+groups.length;const h=node('h2',s);node('span',h,String(groups.length).padStart(2,'0'));h.append(name);if(groups.length===3)node('small',h).id='counter';grid=node('div',s,'','grid')}
 const digits=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16));
+const notifyInput=x=>{x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}))};
+function makeChoices(f,risk){
+ const x=f.controls[0],box=f.box;
+ box.classList.add('choice');if(risk)box.classList.add('risk','full');
+ box.setAttribute('role','group');box.setAttribute('aria-label',f.title);
+ x.hidden=true;x.classList.add('mirrored');
+ const strip=node('div',box,'','strip');
+ const values=[...x.options].slice(1).map(o=>o.value);
+ let extra,more;
+ if(risk){extra=node('div',box,'','strip extra');extra.hidden=true}
+ const buttons=values.map((v,i)=>{
+ const btn=button(risk&&i>=3?extra:strip,v,()=>{
+ if(x.disabled)return;
+ x.value=x.value===v?'':v;
+ if(extra){extra.hidden=true;if(i>=3)more.focus({preventScroll:true})}
+ notifyInput(x)
+ },'pick');
+ btn.setAttribute('aria-label',v);return btn
+ });
+ if(risk){
+ more=button(strip,'المزيد',()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden))},'pick more');
+ more.setAttribute('aria-expanded','false')
+ }
+ x.paint=()=>{
+ const legacy=!!x.value&&!values.includes(x.value);
+ x.hidden=!legacy;strip.hidden=legacy;
+ if(extra&&(legacy||x.disabled))extra.hidden=true;
+ for(const [i,b] of buttons.entries()){
+ const state=String(values[i]===x.value);
+ if(b.getAttribute('aria-pressed')!==state)b.setAttribute('aria-pressed',state)
+ }
+ if(more){const v=values.indexOf(x.value)>2?x.value:'';
+ more.textContent=v||'المزيد';more.classList.toggle('chosen',!!v);more.setAttribute('aria-expanded',String(!extra.hidden))}
+ };
+ x.paint()
+}
+function quickDate(x,t){
+ const wrap=node('div',x.parentNode,'','timePair');wrap.append(x);
+ x.setAttribute('aria-label',t);const time=x.type==='time';
+ const b=button(wrap,time?'الآن':'اليوم',e=>{
+ e.preventDefault();if(x.disabled)return;
+ const now=new Date();
+ x.value=time?[now.getHours(),now.getMinutes()].map(i=>String(i).padStart(2,'0')).join(':'):todayLocal();
+ notifyInput(x)
+ },'stamp');
+ b.setAttribute('aria-label',(time?'الآن':'اليوم')+' • '+t)
+}
+function compactContact(row,g){
+ const a=row.items;
+ for(const f of [a[0],a[1],a.at(-3),a[2],a.at(-2),a.at(-1)])g.append(f.box);
+ const extra=node('details',g,'','full contactExtra');
+ const summary=node('summary',extra,'الفحص والإحالة والإجراءات');
+ const pane=node('div',extra,'','grid');
+ for(const f of a.slice(3,-3))pane.append(f.box);
+ row.updateExtra=()=>{
+ const test=a[4].get(),tested=['إيجابي','سلبي','بانتظار النتيجة'].includes(test);
+ for(const f of [a[5],...(a[6].title==='نوع الفحص الموثق'?[a[6]]:[])]){
+ f.box.hidden=!tested&&!f.controls[0].value
+ }
+ summary.textContent='الفحص والإحالة والإجراءات'+(test?' • '+test:a.slice(3,-3).some(f=>f.get())?' • بيانات مسجّلة':'')
+ };
+ row.updateExtra()
+}
 function add(title,type='text',id='',wide=false){
  const multi=type[0]==='+', pick=type.includes('|')&&!multi, inv=type==='inv', num=type==='count';
- let box=node(multi?'fieldset':'label',grid,'',wide?'full':'');let controls=[];
+ const risk=/^risk[0-9]+$/.test(id);
+ const choose=pick&&(risk||type.split('|').length<=3&&id!=='virus'||['الحمل','حمل المخالطة','نتيجة التواصل','حالة الحصر'].includes(title));
+ let box=node(multi?'fieldset':choose?'div':'label',grid,'',wide?'full':'');let controls=[];
  if(multi){node('legend',box,title);const list=node('div',box,'','opts');for(const opt of type.slice(1).split('|')){let l=node('label',list),x=node('input',l);x.type='checkbox';x.value=opt;l.append(opt);controls.push(x)}}
  else{box.append(title);let p=box;if(inv){p=node('span',box,'','prefix');node('b',p,'INV')}
  let x=node(pick?'select':'input',p);controls.push(x);if(id)x.id=id;
@@ -60,7 +189,10 @@ function add(title,type='text',id='',wide=false){
  else{x.type=type==='date'||type==='time'?type:'text';x.maxLength=inv||num||type==='id'?32:240;
  if(type==='tel')x.dir='ltr';if(inv||num||type==='id'){x.dir='ltr';x.inputMode='numeric';x.placeholder=inv?'الأرقام فقط':num?'':'رقم الهوية كاملًا';x.addEventListener('input',()=>{x.value=digits(x.value).replace(/\s/g,'').replace(inv?/^INV/i:/^$/,'');x.setCustomValidity(x.value&&!/^\d+$/.test(x.value)?'أدخل أرقامًا فقط':'')})}}}
  const get=()=>multi?controls.filter(x=>x.checked).map(x=>x.value).join('، '):((inv&&controls[0].value?'INV':'')+controls[0].value.trim());
- fields.push({sectionName,title,box,get:()=>box.hidden?'':get(),num,date:type==='date',controls});return controls[0]
+ const f={sectionName,title,box,get:()=>box.hidden?'':get(),num,date:type==='date',controls};fields.push(f);
+ if(choose)makeChoices(f,risk);
+ if((type==='time'||type==='date')&&title!=='تاريخ الميلاد')quickDate(controls[0],title);
+ return controls[0]
 }
 const yn='نعم|لا|غير معلوم',dt='date';
 section('البلاغ والتواصل');
@@ -119,7 +251,7 @@ let dirty=false;
 function progress(){const visible=risks.filter(x=>!x.disabled);$('#counter').textContent='الإجابات المسجّلة  '+visible.filter(x=>x.value).length+' / '+visible.length}
 form.oninput=e=>{dirty=true;progress();statusBox.textContent='تعديلات غير محمّلة • البيانات داخل الصفحة فقط'};
 form.onchange=e=>{progress();const x=e.target;if(x.type==='checkbox'&&x.checked&&x.closest('fieldset').firstChild.textContent==='الأعراض'){for(const y of x.closest('fieldset').querySelectorAll('input'))if(x!==y&&[x.value,y.value].some(v=>['لا توجد','غير معلومة'].includes(v)))y.checked=false}};
-progress();function reset(){form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();for(const el of form.querySelectorAll('input[readonly]'))el.readOnly=false;followDetails.open=false;$('#age').readOnly=false;hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
+progress();function reset(){phone=false;for(const e of form.querySelectorAll('.extra'))e.hidden=true;form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();for(const el of form.querySelectorAll('input[readonly]'))el.readOnly=false;followDetails.open=false;$('#age').readOnly=false;hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
 $('#clear').onclick=()=>{if(confirm('مسح جميع بيانات الحالة من الصفحة؟ لن تتأثر الملفات التي سبق تحميلها.')){reset();scrollTo(0,0)}};
 const field=t=>fields.find(f=>f.title===t), value=t=>field(t).get(),result=()=>value('نتيجة التواصل');
 const sections=Array.from(form.querySelectorAll('section')),navs=Array.from(document.querySelectorAll('nav a'));
@@ -128,7 +260,7 @@ function button(parent,txt,action,cls='secondary'){const b=node('button',parent,
 let stage=0;
 const failed=()=>['لا رد','رقم غير صحيح','رفض المقابلة'].includes(result());
 const steps=()=>!$('#virus').value?[0]:failed()?[0,3]:[0,1,2,3];
-function jump(i){stage=i;refresh();checkQuality();(window.innerWidth>=960&&value('الفيروس')?$('#pulse'):document.querySelector('nav')).scrollIntoView({block:'start'})}
+function jump(i){if(phone)phone=false;stage=i;refresh();checkQuality();(window.innerWidth>=960&&value('الفيروس')?$('#pulse'):document.querySelector('nav')).scrollIntoView({block:'start'})}
 const back=button(toolsBar,'السابق',()=>jump(steps()[steps().indexOf(stage)-1]??0));
 const next=button(toolsBar,'التالي',()=>jump(steps()[steps().indexOf(stage)+1]??3),'');
 navs.forEach((a,i)=>a.onclick=e=>{e.preventDefault();jump(i)});
@@ -142,12 +274,14 @@ function repeat(title,names,defs,parent,auto=false){
  const old=grid;grid=node('div',panel,'','grid');const row={panel,items:[]};
  names.forEach((name,i)=>{add(name,defs[i]);row.items.push(fields.pop())});if(title==='مخالط'){
  for(const f of row.items.slice(-3))grid.insertBefore(f.box,row.items[2].box);
- pregnancyRow(row)
+ compactContact(row,grid);pregnancyRow(row)
  }
  grid=old;rows.push(row);
  if(!auto)button(top,'إزالة',()=>{if(row.items.some(f=>f.get())&&!confirm('إزالة هذا السجل؟'))return;panel.remove();rows.splice(rows.indexOf(row),1);rows.forEach((r,i)=>r.panel.querySelector('b').textContent=title+' • '+(i+1));dirty=true;refresh()});
  return row}
- pool.append=append;if(auto)append();else button(host,'＋ إضافة '+title,()=>{append();refresh()});
+ pool.append=append;if(auto)append();else button(host,'＋ إضافة '+title,()=>{
+ const r=append();refresh();r.items[0].controls[0].focus({preventScroll:true});r.panel.scrollIntoView({block:'center'})
+ },title==='مخالط'?'addPerson':'secondary');
  return pool
 }
 const inside=i=>sections[i].querySelector('.grid');
@@ -281,7 +415,7 @@ function refresh(){
  if(['مكتمل','جارٍ'].includes(value('حالة الحصر'))&&!modeBox.value&&!skip&&!$('#n0').value)modeBox.value='سجل لكل مخالط';
  const mode=value('طريقة تسجيل المخالطين'),individual=mode==='سجل لكل مخالط',none=['لا يوجد مخالطون','لا ينطبق'].includes(value('حالة الحصر'));
  contacts.host.hidden=!individual||none||skip;
- contacts.rows.forEach(pregnancyRow);
+ contacts.rows.forEach(r=>{pregnancyRow(r);r.updateExtra()});
  const ct=contacts.rows.filter(r=>r.items.some(f=>f.get()));
  const counts=[ct.length,ct.filter(r=>r.items[3].get()==='نعم').length,ct.filter(r=>['بانتظار النتيجة','إيجابي','سلبي'].includes(r.items[4].get())).length,ct.filter(r=>r.items[4].get()==='إيجابي').length];
  for(let i=0;i<4;i++){const x=$('#n'+i),auto=individual||none;if(auto&&!x.readOnly)x.manual=x.value;if(auto)x.value=none?'0':ct.length?String(counts[i]):'';else if(x.readOnly)x.value=x.manual||'';x.readOnly=auto}
@@ -306,7 +440,10 @@ function refresh(){
  for(let i=0;i<4;i++)$('#n'+i).closest('label').style.display=none||(!mode&&!$('#n'+i).value)?'none':'';
  show('عدد المخالطات الحوامل',!skip&&!none&&mode==='أعداد إجمالية');
  for(const p of [contactsB,contactsC])for(const row of p.rows)for(const item of row.items)for(const x of item.controls)x.disabled=p.host.hidden||item.box.hidden;
- progress()
+ const plan=value('الإجراء القادم');
+ for(const t of ['تاريخ المتابعة القادمة','المسؤول عن المتابعة'])show(t,!!field(t).controls[0].value||!!plan&&plan!=='لا يوجد');
+ for(const x of form.querySelectorAll('select.mirrored'))x.paint();
+ paintPhone();progress()
 }
 function records(p){return p.host.hidden?[]:p.rows.filter(r=>r.items.some(f=>f.get()))}
 function tableData(){
@@ -346,6 +483,68 @@ function importRow(){
 }
 button(imp,'نقل بيانات الحالة',importRow);
 
+const callPanel=node('div',form,'','callPanel');
+form.insertBefore(callPanel,form.firstChild);callPanel.id='callPanel';
+const callToggle=button(callPanel,'وضع المقابلة الهاتفية',()=>{if(phone)stopPhone();else startPhone(stage===0?1:stage===1?3:stage===2?6:failed()?9:7)},'callSwitch');
+callToggle.id='callToggle';
+const callText=node('span',callPanel,'','callText');callText.setAttribute('aria-live','polite');
+const meterBar=node('div',callPanel,'','meterBar'),meterFill=node('i',meterBar);
+const phoneKeys=node('div',callPanel,'','phoneKeys');
+const prevCard=button(phoneKeys,'السابق',()=>movePhone(-1),'secondary'),nextCard=button(phoneKeys,'التالي',()=>movePhone(1),'');
+nextCard.id='nextCard';prevCard.id='prevCard';
+let phone=false,card=1;
+const cardTitles=['بيانات البلاغ','التواصل','بيانات الحالة','سبب الفحص','التشخيص والفحوص','الأعراض والإبلاغ','عوامل الخطورة','المخالطون','الإجراءات والربط بالعلاج','خطة المتابعة'];
+const cardStages=[0,0,0,1,1,1,2,3,3,3];
+function assignCards(){
+ const anchors=new Map([[field('اسم الحالة').box,2],[field('تاريخ التواصل').box,1],[field('التشخيص السابق').box,4],[field('الأعراض كما وردت في حصن').box,5],[field('الإجراء المنفذ').box,8],[field('الإجراء القادم').box,9]]);
+ const heads={'بيانات الحالة':2,'آخر محاولة تواصل':1,'تاريخ الفحوص والتشخيص':4,'الأعراض وإبلاغ الحالة':5,'خطة المتابعة الميدانية':9};
+ sections.forEach((s,i)=>{
+ let part=[0,3,6,7][i];
+ for(const el of inside(i).children){
+ part=anchors.get(el)??(el.classList.contains('sub')?heads[el.textContent]:undefined)??part;
+ el.dataset.part=part
+ }
+ });
+}
+function itinerary(){
+ return failed()?(value('توثيق مخالطين رغم تعذر المقابلة')==='نعم'?[0,1,9,7]:[0,1,9]):[0,1,2,3,4,5,6,7,8,9]
+}
+function stopPhone(){
+ phone=false;refresh();checkQuality();document.querySelector('nav').scrollIntoView({block:'start'})
+}
+function startPhone(n){
+ phone=true;card=itinerary().includes(n)?n:1;stage=cardStages[card];
+ refresh();checkQuality();form.scrollIntoView({block:'start'})
+}
+function movePhone(by){
+ const route=itinerary(),n=route[route.indexOf(card)+by];
+ if(n==null){stopPhone();return}startPhone(n)
+}
+function paintPhone(){
+ if(!$('#virus').value)phone=false;
+ callPanel.hidden=!$('#virus').value;
+ document.body.classList.toggle('byPhone',phone);
+ callToggle.setAttribute('aria-pressed',String(phone));
+ callToggle.textContent=phone?'العرض الكامل':'وضع المقابلة الهاتفية';
+ if(!phone){callText.textContent='';return}
+ const route=itinerary(),idx=route.indexOf(card);
+ field('توثيق مخالطين رغم تعذر المقابلة').box.dataset.part=9;
+ callText.textContent=(idx+1)+' من '+route.length+'   ·   '+cardTitles[card];
+ meterFill.style.width=(idx+1)*100/route.length+'%';
+ prevCard.hidden=idx===0;prevCard.textContent=card===1?'بيانات البلاغ':'السابق';
+ nextCard.textContent=idx===route.length-1?'إنهاء العرض':('التالي • '+cardTitles[route[idx+1]]);
+ for(const el of inside(stage).children)el.classList.toggle('offCard',Number(el.dataset.part)!==card);
+}
+assignCards();
+
+const info=node('p',sections[2],'اختر إجابة لكل عامل. اضغط الإجابة مرة أخرى لمسحها. المزيد يعرض رفض الإفصاح وعدم التقييم وعدم الانطباق.','riskInfo');
+sections[2].insertBefore(info,inside(2));
+const callNow=button(inside(0),'تسجيل تاريخ ووقت الاتصال الآن',()=>{
+ const date=field('تاريخ التواصل').controls[0],time=field('وقت التواصل').controls[0],now=new Date();
+ date.value=todayLocal();time.value=[now.getHours(),now.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
+ notifyInput(time)
+},'stamp full');
+callNow.dataset.part=1;inside(0).insertBefore(callNow,field('تاريخ التواصل').box);
 form.addEventListener('change',refresh);form.addEventListener('input',refresh);
 refresh();
 
@@ -399,7 +598,7 @@ function workbook(items=[snapshot()]){
 }
 function canExport(){
  if(!$('#virus').value){jump(0);statusBox.textContent='اختر نوع الفيروس أولًا لتحديد نموذج التصدير.';$('#virus').focus();return}
- const invalid=Array.from(form.elements).find(x=>x.willValidate&&!x.validity.valid);if(invalid){jump(sections.indexOf(invalid.closest('section')));invalid.reportValidity();return}
+ const invalid=Array.from(form.elements).find(x=>x.willValidate&&!x.validity.valid);if(invalid){for(let el=invalid.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;jump(sections.indexOf(invalid.closest('section')));invalid.reportValidity();return}
  if(!fields.some(f=>f.get())&&!records(calls).length&&!records(contacts).length){statusBox.textContent='النموذج فارغ. أدخل بيانات الحالة قبل التحميل.';$('#inv').focus({preventScroll:true});return}
  const warnings=[];if(pregnancyInfo(snapshot()).bad)warnings.push('راجع عدد المخالطات الحوامل مقارنة بإجمالي المخالطين.');if(paste.value.trim()){jump(0);imp.open=true;hint.textContent='انقل صف البيانات أو امسح النص قبل تحميل الملف.';paste.focus();return}
  if(!result())warnings.push('لم تُحدّد نتيجة التواصل.');
@@ -544,7 +743,11 @@ function focusTitle(t){
  const i=groups.indexOf(f.sectionName);if(!steps().includes(i))return;
  jump(i);
  const ctrl=f.controls.find(x=>!x.disabled&&!x.parentElement?.hidden);
- if(ctrl){ctrl.focus({preventScroll:true});ctrl.scrollIntoView({block:'center'})}
+ if(ctrl){
+ const focus=ctrl.hidden?f.box.querySelector('.pick'):ctrl;
+ const fold=f.box.closest('details');if(fold)fold.open=true;
+ focus?.focus({preventScroll:true});f.box.scrollIntoView({block:'center'})
+ }
 }
 function pulse(r,q){
  const d=r.d,v=d[V],on=!!v;
