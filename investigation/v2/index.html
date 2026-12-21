@@ -65,7 +65,7 @@ function add(title,type='text',id='',wide=false){
 const yn='نعم|لا|غير معلوم',dt='date';
 section('البلاغ والتواصل');
 add('رقم التقصي في حصن بلس','inv','inv');add('رقم الهوية','id','identity');add('الفيروس','ب|ج','virus');add('تاريخ البلاغ',dt,'report');
-add('تاريخ بدء التقصي',dt,'start');add('الجهة المبلّغة');add('الجهة المسؤولة');add('اسم المراقب الميداني');add('الجنسية');add('اسم الحالة');add('رقم التواصل','tel');add('المدينة أو المحافظة');add('الحي');add('منطقة البلاغ');add('تاريخ إنشاء التقصي في حصن',dt);
+add('الجهة المبلّغة');add('الجهة المسؤولة');add('اسم المراقب الميداني');add('الجنسية');add('اسم الحالة');add('رقم التواصل','tel');add('المدينة أو المحافظة');add('الحي');add('منطقة البلاغ');add('تاريخ إنشاء التقصي في حصن',dt);
 const tri='الثلث الأول|الثلث الثاني|الثلث الثالث|غير معلوم';
 add('تاريخ الميلاد',dt,'dob');add('العمر بالسنوات','count','age');add('الجنس','ذكر|أنثى|غير معلوم');add('الحمل',yn+'|لا ينطبق','pregCase');add('مرحلة الحمل',tri);add('إحالة الحامل إلى الجهة المعنية','تمت|قيد التنسيق|لم تتم|غير معلوم|لا ينطبق');
 
@@ -174,7 +174,7 @@ function groupAt(i,title,names){
  for(const t of names){if(typeof t!=='string'){g.append(t);continue}
  const f=field(t);f.sectionName=groups[i];g.append(f.box)}
 }
-groupAt(0,'',['رقم التقصي في حصن بلس','الفيروس','تاريخ البلاغ','تاريخ بدء التقصي','منطقة البلاغ','الجهة المبلّغة','الجهة المسؤولة','اسم المراقب الميداني','تاريخ إنشاء التقصي في حصن']);
+groupAt(0,'',['رقم التقصي في حصن بلس','الفيروس','تاريخ البلاغ','منطقة البلاغ','الجهة المبلّغة','الجهة المسؤولة','اسم المراقب الميداني','تاريخ إنشاء التقصي في حصن']);
 groupAt(0,'بيانات الحالة',['اسم الحالة','رقم الهوية','الجنسية','رقم التواصل','تاريخ الميلاد','العمر بالسنوات','المدينة أو المحافظة','الحي','الجنس','الحمل','مرحلة الحمل','إحالة الحامل إلى الجهة المعنية']);
 groupAt(0,'آخر محاولة تواصل',['تاريخ التواصل','وقت التواصل','وسيلة التواصل','نتيجة التواصل','تفاصيل التواصل الأخرى',calls.host]);
 groupAt(1,'',['مصادر البيانات','مصدر بيانات آخر','سبب الفحص','سبب فحص آخر','تاريخ الفحص','الفئة المستهدفة','تحديد الفئة عالية الخطورة']);
@@ -372,11 +372,12 @@ function workbook(items=[snapshot()]){
  return '<c r="'+ref+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}
  const sheet=(widths,rows)=>'<worksheet xmlns="'+ns+'"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'" ht="'+(i===0?36:48)+'" customHeight="1">'+r+'</row>').join('')+'</sheetData></worksheet>';
  const codes=items.map((r,i)=>'R'+(i+1));
- const typeOf=t=>fields.find(f=>f.title===t)||{num:t==='عمر المخالط بالسنوات',date:['تاريخ الفحص','التاريخ'].includes(t)};
+ const startKey='تاريخ بدء التقصي';
+ const typeOf=t=>fields.find(f=>f.title===t)||{num:t==='عمر المخالط بالسنوات',date:[startKey,'تاريخ الفحص','التاريخ'].includes(t)};
  const matrix=(headers,arr)=>sheet(headers.map(t=>t==='الإجابة'?60:30),[headers.map((t,i)=>cell(col(i+1)+'1',t,1)).join(''),...arr.map((obj,j)=>headers.map((t,i)=>cell(col(i+1)+(j+2),seq(obj[t]),2,typeOf(t))).join(''))]);
- const titleList=fields.map(f=>f.title), single=items.length===1;
+ const titleList=fields.flatMap(f=>f.title===DATE?[DATE,startKey]:[f.title]), single=items.length===1;
  const caseCols=single?titleList.filter(k=>items[0].d[V]==='ب'?!['علاج سابق لالتهاب الكبد ج','سنة إتمام علاج ج إن عُرفت','تعرض للدم بعد العلاج السابق',...riskList.slice(14)].includes(k):!['لقاح التهاب الكبد ب','مصدر توثيق لقاح ب',...riskList.slice(12,14)].includes(k)):titleList;
- const main=items.map((r,i)=>({...r.d,[KEY]:codes[i]}));
+ const main=items.map((r,i)=>({...r.d,[startKey]:r.d[DATE]||'',[KEY]:codes[i]}));
  const detail=(prop,names)=>matrix([KEY,'رقم التقصي',V,...names],items.flatMap((r,i)=>{
  const arr=r[prop].slice(),d=r.d;
  if(prop==='calls'&&d[CALL])arr.push(Object.fromEntries(calls.names.map((k,j)=>[k,d[['تاريخ التواصل','وقت التواصل','وسيلة التواصل',CALL,'تفاصيل التواصل الأخرى'][j]]])));
@@ -411,7 +412,6 @@ function canExport(){
  if(contacts.host.hidden&&contacts.rows.some(r=>r.items.some(f=>f.get())))warnings.push('لن تُصدّر سجلات المخالطين المخفية في الوضع الحالي.');
  if(!$('#inv').value||!$('#identity').value||!$('#virus').value)warnings.push('بعض بيانات البلاغ الأساسية غير مكتملة.');
  if(!failed()&&risks.some(x=>!x.disabled&&!x.value))warnings.push('بعض التعرضات بلا إجابة.');
- if($('#report').value&&$('#start').value&&$('#start').value<$('#report').value)warnings.push('بدء التقصي يسبق البلاغ.');
  for(let [a,b] of [['n1','n0'],['n2','n0'],['n3','n2']]){let x=$('#'+a),y=$('#'+b);if(!x.disabled&&x.value&&y.value&&+x.value>+y.value)warnings.push(x.parentElement.textContent+' أكبر من '+y.parentElement.textContent)}
  if(!failed()&&details.some(p=>!p.host.hidden&&!records(p).length))warnings.push('هناك تعرض مسجل بنعم دون تفاصيل.');
  if(warnings.length&&!confirm(warnings.join('\n')+'\nمتابعة التحميل بالبيانات الحالية؟'))return;
@@ -430,7 +430,7 @@ function pregnancyInfo(r){
  return {state,caseYes:state==='نعم',yes,count,partial,bad,contactYes:count>0,display:bad?'راجع العدد':count==null?(partial?'غير مكتمل':'غير مسجل'):String(count)+(partial?' موثّق • الحصر جزئي':'')}
 }
 function assess(r){
- const d=r.d,issues=[],req=[INV,V,DATE,'تاريخ بدء التقصي',ID,'اسم الحالة','رقم التواصل',ORG,WHO,'تاريخ التواصل',CALL],n=v=>seq(d[v])!=='';
+ const d=r.d,issues=[],req=[INV,V,DATE,ID,'اسم الحالة','رقم التواصل',ORG,WHO,'تاريخ التواصل',CALL],n=v=>seq(d[v])!=='';
  const hit=(test,title,why)=>{if(test)issues.push([title,why])};
  if(blocked(d)){req.push('الإجراء القادم');if(d['الإجراء القادم']!=='لا يوجد')req.push(DUE)}
  else{
@@ -445,7 +445,7 @@ function assess(r){
  hit(n(INV)&&!/^INV\d+$/.test(d[INV]),INV,'صيغة غير صحيحة');
  hit(n(ID)&&!/^[0-9]{10}$/.test(d[ID]),ID,'راجع عدد أرقام الهوية');
  hit(n('رقم التواصل')&&!/^(?:05\d{8}|(?:\+|00)?9665\d{8}|0\d{9})$/.test(d['رقم التواصل'].replace(/[\s-]/g,'')),'رقم التواصل','تحقق من صيغة الرقم');
- for(const [a,b] of [['تاريخ بدء التقصي',DATE],['تاريخ التواصل','تاريخ الميلاد'],[DATE,'تاريخ الميلاد'],['تاريخ حضور العيادة','تاريخ الإحالة']])hit(n(a)&&n(b)&&d[a]<d[b],a,'يسبق '+b);
+ for(const [a,b] of [['تاريخ التواصل','تاريخ الميلاد'],[DATE,'تاريخ الميلاد'],['تاريخ حضور العيادة','تاريخ الإحالة']])hit(n(a)&&n(b)&&d[a]<d[b],a,'يسبق '+b);
  for(const [a,b] of [[SCREEN,TOTAL],[POS,SCREEN],['المحالون للتقييم',TOTAL]])hit(n(a)&&n(b)&&+d[a]>+d[b],a,'العدد أكبر من '+b);
  if(d[LINK]&&/بدأ الدواء فعليًا|أكمل العلاج|انقطع بعد/.test(d[LINK]))hit(!n('اسم الدواء إن عُرف')||!n('تاريخ أول جرعة'),LINK,'يمكن استكمال اسم الدواء وتاريخ الجرعة عند توفرهما');
  hit(d['طريقة تسجيل المخالطين']==='سجل لكل مخالط'&&r.contacts.some(x=>!x['اسم المخالط']||!seq(x['عمر المخالط بالسنوات'])),'طريقة تسجيل المخالطين','راجع أسماء المخالطين وأعمارهم');
@@ -497,6 +497,8 @@ async function readBook(file){
  const rows=tables['بيانات الحالة'];if(!rows?.length)throw Error('لا توجد ورقة بيانات الحالة. اختر مخرجات الاستمارة.');
  return rows.map((d,i)=>{
  if(!['ب','ج'].includes(d[V]))throw Error('نوع الفيروس غير محدد في الصف '+(i+2));
+ if(!d[DATE]&&d['تاريخ بدء التقصي'])d[DATE]=d['تاريخ بدء التقصي'];
+ delete d['تاريخ بدء التقصي'];
  if(d['تاريخ الميلاد']){
  const years=ageYears(d['تاريخ الميلاد'],d[DATE]);
  if(years!=='')d['العمر بالسنوات']=years
