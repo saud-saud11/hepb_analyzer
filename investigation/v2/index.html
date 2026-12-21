@@ -251,7 +251,7 @@ let dirty=false;
 function progress(){const visible=risks.filter(x=>!x.disabled);$('#counter').textContent='الإجابات المسجّلة  '+visible.filter(x=>x.value).length+' / '+visible.length}
 form.oninput=e=>{dirty=true;progress();statusBox.textContent='تعديلات غير محمّلة • البيانات داخل الصفحة فقط'};
 form.onchange=e=>{progress();const x=e.target;if(x.type==='checkbox'&&x.checked&&x.closest('fieldset').firstChild.textContent==='الأعراض'){for(const y of x.closest('fieldset').querySelectorAll('input'))if(x!==y&&[x.value,y.value].some(v=>['لا توجد','غير معلومة'].includes(v)))y.checked=false}};
-progress();function reset(){phone=false;for(const e of form.querySelectorAll('.extra'))e.hidden=true;form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();for(const el of form.querySelectorAll('input[readonly]'))el.readOnly=false;followDetails.open=false;$('#age').readOnly=false;hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
+progress();function reset(){phone=false;for(const e of form.querySelectorAll('.extra'))e.hidden=true;form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();regionDefault=true;for(const el of form.querySelectorAll('input[readonly]'))el.readOnly=false;followDetails.open=false;$('#age').readOnly=false;hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
 $('#clear').onclick=()=>{if(confirm('مسح جميع بيانات الحالة من الصفحة؟ لن تتأثر الملفات التي سبق تحميلها.')){reset();scrollTo(0,0)}};
 const field=t=>fields.find(f=>f.title===t), value=t=>field(t).get(),result=()=>value('نتيجة التواصل');
 const sections=Array.from(form.querySelectorAll('section')),navs=Array.from(document.querySelectorAll('nav a'));
@@ -455,7 +455,7 @@ function tableData(){
 }
 const mapH={'Candidate NID':'رقم الهوية','Candidate Name':'اسم الحالة','Investigation':'رقم التقصي في حصن بلس','Creation Date':'تاريخ إنشاء التقصي في حصن','Report Date':'تاريخ البلاغ','Disease':'الفيروس','ReportingOrganizationSource':'الجهة المبلّغة','Reporting Organization Region':'منطقة البلاغ','Responsible Organization Source':'الجهة المسؤولة','DATEOFBIRTH':'تاريخ الميلاد','Age':'العمر بالسنوات','Gender':'الجنس','Nationality':'الجنسية','PHONENUMBER':'رقم التواصل','Sign Symptoms Date':'تاريخ بدء الأعراض','Risk Factor':'عامل الخطورة كما ورد في حصن','Risk Factor Date':'تاريخ عامل الخطورة في حصن','Sign Symptoms':'الأعراض كما وردت في حصن'};
 const startGrid=inside(0),imp=node('details',startGrid,'','full line');startGrid.insertBefore(imp,startGrid.firstChild);
-node('summary',imp,'تعبئة من استخراج حصن • اختياري');node('p',imp,'الصق صف العناوين وصف حالة واحدة من Excel. تُملأ الحقول الفارغة فقط. استخدم تواريخ بصيغة سنة-شهر-يوم.');
+node('summary',imp,'تعبئة من استخراج حصن • اختياري');node('p',imp,'الصق صف العناوين وصف حالة واحدة من Excel. تُملأ الحقول الفارغة وتُحدّث منطقة البلاغ الافتراضية من حصن. استخدم تواريخ بصيغة سنة-شهر-يوم.');
 const paste=node('textarea',imp);paste.placeholder='صف العناوين ثم صف البيانات';paste.dir='ltr';paste.autocomplete='off';paste.spellcheck=false;paste.style.cssText='width:100%;height:68px;border:1px solid #b9cfd2;border-radius:8px;padding:8px;margin:8px 0';
 const hint=node('p',imp);hint.setAttribute('role','status');
 function importRow(){
@@ -474,7 +474,7 @@ function importRow(){
  if(key==='Disease'){const b=v==='B'||/HBV|hepatitis\s*b\b|(?:^|\s)ب(?:$|\s|\))|\(ب\)/i.test(v),c=v==='C'||/HCV|hepatitis\s*c\b|(?:^|\s)ج(?:$|\s|\))|\(ج\)/i.test(v);v=b===c?'':b?'ب':'ج';if(!v||el.value&&v!==el.value){hint.textContent='تعذر مطابقة نوع الفيروس. راجع عمود Disease قبل النقل.';return}}
  if(['Candidate NID','Age','PHONENUMBER'].includes(key))v=digits(v);
  if(f.date)v=digits(v).split(/[T ]/)[0].replaceAll('/','-');
- if(el.value){if(el.value!==v)skipped.push(t);continue}
+ if(el.value&&!(el===reportRegion&&regionDefault)){if(el.value!==v)skipped.push(t);continue}
  if((f.date&&(!/^\d{4}-\d\d-\d\d$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v))||(['Candidate NID','Age'].includes(key)&&!/^\d+$/.test(v))||el.options&&![...el.options].some(o=>o.value===v)||v.length>240){skipped.push(t);continue}
  toSet.push([el,v])
  }
@@ -535,6 +535,18 @@ function paintPhone(){
  nextCard.textContent=idx===route.length-1?'إنهاء العرض':('التالي • '+cardTitles[route[idx+1]]);
  for(const el of inside(stage).children)el.classList.toggle('offCard',Number(el.dataset.part)!==card);
 }
+const madinah='المدينة المنورة',reportRegion=field('منطقة البلاغ').controls[0],cityField=field('المدينة أو المحافظة');
+let regionDefault=true;
+reportRegion.defaultValue=madinah;
+reportRegion.addEventListener('input',()=>regionDefault=false);
+const cityInput=cityField.controls[0];
+cityInput.setAttribute('aria-label',cityField.title);
+const cityPair=node('div',cityField.box,'','timePair');
+cityPair.append(cityInput);
+button(cityPair,madinah,e=>{
+ e.preventDefault();
+ if(cityInput.value!==madinah){cityInput.value=madinah;notifyInput(cityInput)}
+},'stamp').id='cityMadinah';
 assignCards();
 
 const info=node('p',sections[2],'اختر إجابة لكل عامل. اضغط الإجابة مرة أخرى لمسحها. المزيد يعرض رفض الإفصاح وعدم التقييم وعدم الانطباق.','riskInfo');
@@ -723,7 +735,7 @@ function putField(f,v){
  x.value=x.id==='inv'||x.id==='prev'?String(v).replace(/^INV/i,''):v;
 }
 function fillCase(r){
- reset();$('#virus').value=r.d[V];refresh();
+ reset();reportRegion.value='';regionDefault=false;$('#virus').value=r.d[V];refresh();
  fields.forEach(f=>putField(f,r.d[f.title]));
  followDetails.open=!!r.d['موعد المتابعة'];
  for(const [p,arr] of [[calls,r.calls],[contacts,r.contacts]])for(const a of arr){
