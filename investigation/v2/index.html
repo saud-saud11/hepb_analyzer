@@ -22,6 +22,11 @@ h2 span{color:var(--brand);background:var(--tint)}input,select{border-radius:10p
 #mini{border-radius:12px;color:var(--brand);background:var(--tint);padding:6px 12px;font-size:13px}#status{min-width:0}#pulse,#quality,nav{scroll-margin-top:12px}#workload #sessionFilters button.chosen{background:var(--ink);color:white}#sessionFilters button:not(.chosen){background:#eff5f6;color:#184052}#pulse #openIssues span{font-size:13px}#pulse #openIssues small{display:block;margin-top:3px}
 @media(max-width:850px){#mini{display:none}}@media(min-width:851px){footer>div{flex-wrap:wrap}#status{flex:1;overflow-wrap:anywhere}}
 #pregBar{display:flex;align-items:center;gap:10px;background:#f4efff;border:1px solid #d9cdf5;color:#523586;padding:11px 15px;border-radius:13px;margin:12px 0;flex-wrap:wrap}#pregBar button{font-size:14px;background:#fff;color:#523586;border:1px solid #d1bff2;padding:7px 13px}.line.pregnant25{border-inline-start:4px solid #7858ae;background:#faf8ff}#pregCase{background:#f7f4ff}
+#ageHint{font-size:12px;color:#476478;font-weight:400}#ageHint.error{color:#ac3022}
+#age:read-only{background:var(--tint);font-weight:700;color:var(--brand)}
+.grid>.sub{border-top:1px solid #dae7eb;padding-top:12px;margin-top:5px}
+#s3 .line label{display:flex;flex-direction:column;align-items:stretch}
+@media(max-width:850px){input,select,textarea{font-size:16px;max-width:100%}input[type=date],input[type=time]{min-width:0;width:100%;display:block}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
 </style></head><body>
 <header><div><svg id="orbit" viewBox="0 0 250 180" aria-hidden="true" fill="none" stroke="#94fbd9"><g opacity=".4"><circle cx="114" cy="90" r="78"/><circle cx="114" cy="90" r="60" stroke-dasharray="3 5"/><ellipse cx="114" cy="90" rx="110" ry="39" transform="rotate(-32 114 90)"/></g><g fill="#abffe1"><circle cx="48" cy="48" r="4"/><circle cx="166" cy="120" r="4"/><circle cx="206" cy="29" r="5"/></g><path stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M64 91h27l13-27 17 54 13-27h29"/></svg><b>مدار　 /　 التقصي الميداني</b><h1>التقصي الوبائي لالتهاب الكبد الفيروسي (ب) و(ج)</h1><p>تُحفظ الإجابات مؤقتًا في هذه الصفحة. حمّل ملف Excel قبل إغلاقها أو تحديثها.</p></div></header>
 <main><div class="session" id="workload"><div class="qrow"><strong id="size"></strong><label class="loader">استكمال من Excel<input id="resume" type="file" multiple accept=".xlsx"></label><button id="exportAll">تحميل الجلسة Excel</button><button id="wipe" class="secondary">مسح الجلسة</button></div><div id="importNote" role="status">ملفات التقصي المصدّرة فقط. تُمسح الجلسة عند الإغلاق أو التحديث.</div><div id="sessionFilters" hidden><input type="search" autocomplete="off" id="findCase" aria-label="بحث برقم التقصي" placeholder="بحث برقم التقصي"><button class="secondary" id="session0">الكل</button><button class="secondary" id="session1">ب</button><button class="secondary" id="session2">ج</button><button class="secondary" id="session3">للمراجعة</button><small id="queueHint"></small></div><div id="pending"></div></div>
@@ -34,7 +39,7 @@ h2 span{color:var(--brand);background:var(--tint)}input,select{border-radius:10p
 </div>
 <div hidden id="pregBar" aria-live="polite"><strong>الحمل الموثّق</strong><button id="case25" type="button">الحالة حامل</button><button id="contacts25" type="button"></button></div>
 <div id="fixRow" hidden><b id="nextIssue"></b><button id="goIssue">انتقل إلى الحقل</button></div>
-<details id="quality" class="session" hidden><summary id="score"></summary><progress id="meter" max="100"></progress><p>فحص داخلي إرشادي. يستبعد الربط بالعلاج والحقول غير المنطبقة. اضغط على الملاحظة للانتقال إلى الحقل.</p><div id="problems"></div></details><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة</a><a href="#s3">التعرضات</a><a href="#s4">المتابعة والربط بالعلاج</a></nav>
+<details id="quality" class="session" hidden><summary id="score"></summary><progress id="meter" max="100"></progress><p>فحص داخلي إرشادي. يستبعد الربط بالعلاج والحقول غير المنطبقة. اضغط على الملاحظة للانتقال إلى الحقل.</p><div id="problems"></div></details><nav><a href="#s1">البلاغ والتواصل</a><a href="#s2">المقابلة والفحوص</a><a href="#s3">التعرضات</a><a href="#s4">المخالطون والمتابعة</a></nav>
 <form id="caseForm" autocomplete="off" spellcheck="false"></form>
 <p>ملف Excel يحتوي على بيانات صحية ورقم الهوية. احفظه في موقع آمن معتمد لدى الجهة، وتجنب مجلدات المزامنة السحابية.</p></main>
 <footer><div><button id="mini" hidden></button><span id="status" role="status">التصدير محلي على جهازك. لا تُرسل الإجابات إلى الموقع.</span><button id="clear" type="button">مسح الحقول</button><button id="enqueue">إضافة للجلسة</button><button id="download" type="button">تحميل الحالة</button></div></footer>
@@ -60,12 +65,12 @@ function add(title,type='text',id='',wide=false){
 const yn='نعم|لا|غير معلوم',dt='date';
 section('البلاغ والتواصل');
 add('رقم التقصي في حصن بلس','inv','inv');add('رقم الهوية','id','identity');add('الفيروس','ب|ج','virus');add('تاريخ البلاغ',dt,'report');
-add('تاريخ بدء التقصي',dt,'start');add('الجهة المبلّغة');add('الجهة المسؤولة');add('اسم المراقب الميداني');add('نوع الهوية');add('الجنسية');add('اسم الحالة');add('رقم التواصل','tel');add('المدينة أو المحافظة');add('الحي');add('منطقة البلاغ');add('تاريخ إنشاء التقصي في حصن',dt);
+add('تاريخ بدء التقصي',dt,'start');add('الجهة المبلّغة');add('الجهة المسؤولة');add('اسم المراقب الميداني');add('الجنسية');add('اسم الحالة');add('رقم التواصل','tel');add('المدينة أو المحافظة');add('الحي');add('منطقة البلاغ');add('تاريخ إنشاء التقصي في حصن',dt);
 const tri='الثلث الأول|الثلث الثاني|الثلث الثالث|غير معلوم';
-add('الجنس','ذكر|أنثى|غير معلوم');add('الحمل',yn+'|لا ينطبق','pregCase');add('مرحلة الحمل',tri);add('إحالة الحامل إلى الجهة المعنية','تمت|قيد التنسيق|لم تتم|غير معلوم|لا ينطبق');
-node('div',grid,'آخر محاولة تواصل','full sub');
+add('تاريخ الميلاد',dt,'dob');add('العمر بالسنوات','count','age');add('الجنس','ذكر|أنثى|غير معلوم');add('الحمل',yn+'|لا ينطبق','pregCase');add('مرحلة الحمل',tri);add('إحالة الحامل إلى الجهة المعنية','تمت|قيد التنسيق|لم تتم|غير معلوم|لا ينطبق');
+
 add('وسيلة التواصل','اتصال|زيارة|أخرى');add('وقت التواصل','time');add('تاريخ التواصل',dt);add('نتيجة التواصل','تمت المقابلة|لا رد|رقم غير صحيح|رفض المقابلة|أخرى');add('تفاصيل التواصل الأخرى');
-section('المقابلة وبيانات الحالة');add('تاريخ الميلاد',dt);add('العمر بالسنوات','count','age');add('التشخيص السابق',yn);
+section('المقابلة والفحوص');add('التشخيص السابق',yn);
 add('رقم التقصي السابق','inv','prev');add('تاريخ أول نتيجة إيجابية موثقة',dt);add('نوع آخر فحص سلبي');add('تاريخ آخر نتيجة سلبية',dt);add('مصدر آخر نتيجة سلبية','مختبر|سجل طبي|إفادة الحالة|لا توجد|غير معلوم');
 
 add('مصادر البيانات','+الحالة|ولي الأمر|السجل الطبي|المختبر|حصن بلس|أخرى');add('مصدر بيانات آخر');
@@ -80,7 +85,7 @@ section('التعرضات المحتملة');add('عامل الخطورة كما
 const types='نقل دم أو مشتقاته|إجراء جراحي أو طبي|مشاركة إبر الحقن|غسيل كلوي|إجراء لدى طبيب الأسنان|مشاركة أدوات حادة|تعرض مهني للدم|حجامة أو وشم أو ثقب|تعرض جنسي محتمل|إصابة الأم بالفيروس|مخالطة شخص مصاب|تعرض آخر|مشاركة السكن مع مصاب بفيروس ب|زوج أو شريك مصاب بفيروس ب|مشاركة أدوات تحضير الحقن|تعرض مباشر لدم مصاب بفيروس ج';
 for(const t of types.split('|'))risks.push(add(t,yn+'|رفض الإفصاح|لم يُقيّم|لا ينطبق','risk'+risks.length));
 add('تحديد التعرض الآخر','text','',true);
-section('المتابعة والإجراءات الميدانية');
+section('المخالطون والمتابعة');
 const followGrid=grid,linkBox=node('div',grid,'','full linkage'),beforeLink=fields.length;
 node('h3',linkBox,'الربط بالعلاج  ·  اختياري');
 grid=node('div',linkBox,'','grid');
@@ -101,11 +106,11 @@ add('ملاحظة الربط بالعلاج','text','',true);
 const linkFields=fields.slice(beforeLink);
 const linkNote=node('p',linkBox);linkNote.setAttribute('role','status');
 grid=followGrid;
-node('div',grid,'خطة المتابعة','full sub');
+
 add('الإجراء القادم','إعادة الاتصال|زيارة ميدانية|تحديث رقم التواصل|استكمال المقابلة|متابعة المخالطين|متابعة الإحالة|لا يوجد|أخرى');add('تاريخ المتابعة القادمة',dt);add('المسؤول عن المتابعة');add('ملاحظات المتابعة');
 add('توثيق مخالطين رغم تعذر المقابلة','نعم|لا');const mark=node('div',grid,'حصر المخالطين','full sub');add('طريقة تسجيل المخالطين','أعداد إجمالية|سجل لكل مخالط');
 add('نوع المخالطة','+منزلية|زوج أو زوجة|شريك جنسي|تعرض مباشر للدم|مشاركة أدوات ملوثة|انتقال محتمل من الأم للطفل|مشاركة أدوات الحقن|أخرى');add('مخالطة أخرى');add('حالة الحصر','مكتمل|جارٍ|لا يوجد مخالطون|تعذّر الحصر|لا ينطبق');add('مرجع سجل المخالطين');
-node('div',grid,'أعداد المخالطين','full sub');
+const totalsHeading=node('div',grid,'أعداد المخالطين','full sub');
 for(const [i,t] of ['المخالطون دون تكرار','المحالون للتقييم','المفحوصون','النتائج الإيجابية'].entries())add(t,'count','n'+i);
 add('عدد المخالطات الحوامل','count','pregTotal');
 add('الإجراء المنفذ','+تثقيف|إحالة الحالة|إحالة المخالطين|إحالة حامل مصابة بفيروس ب|متابعة تطعيم مخالطي ب|إحالة لتقييم تعرض للدم|إبلاغ عن تجمع محتمل|طلب استكمال فحص|آخر');add('إجراء آخر');add('الجهة المستلمة');add('تاريخ الإجراء',dt);
@@ -114,7 +119,7 @@ let dirty=false;
 function progress(){const visible=risks.filter(x=>!x.disabled);$('#counter').textContent='الإجابات المسجّلة  '+visible.filter(x=>x.value).length+' / '+visible.length}
 form.oninput=e=>{dirty=true;progress();statusBox.textContent='تعديلات غير محمّلة • البيانات داخل الصفحة فقط'};
 form.onchange=e=>{progress();const x=e.target;if(x.type==='checkbox'&&x.checked&&x.closest('fieldset').firstChild.textContent==='الأعراض'){for(const y of x.closest('fieldset').querySelectorAll('input'))if(x!==y&&[x.value,y.value].some(v=>['لا توجد','غير معلومة'].includes(v)))y.checked=false}};
-progress();function reset(){form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
+progress();function reset(){form.querySelectorAll('option[data-extra]').forEach(x=>x.remove());form.reset();for(const el of form.querySelectorAll('input[readonly]'))el.readOnly=false;followDetails.open=false;$('#age').readOnly=false;hint.textContent='';for(const x of form.elements)x.setCustomValidity?.('');dirty=false;saved.clear();lastVirus='';for(const p of [calls,contactsB,contactsC]){for(const r of p.rows)r.panel.remove();p.rows.length=0}for(let i=0;i<4;i++)$('#n'+i).manual='';stage=0;refresh();statusBox.textContent='النموذج فارغ';}
 $('#clear').onclick=()=>{if(confirm('مسح جميع بيانات الحالة من الصفحة؟ لن تتأثر الملفات التي سبق تحميلها.')){reset();scrollTo(0,0)}};
 const field=t=>fields.find(f=>f.title===t), value=t=>field(t).get(),result=()=>value('نتيجة التواصل');
 const sections=Array.from(form.querySelectorAll('section')),navs=Array.from(document.querySelectorAll('nav a'));
@@ -149,7 +154,7 @@ const inside=i=>sections[i].querySelector('.grid');
 const calls=repeat('محاولة تواصل سابقة',['التاريخ','الوقت','الوسيلة','النتيجة','ملاحظات'],['date','time','اتصال|زيارة|أخرى','لا رد|رفض المقابلة|رقم غير صحيح|تأجيل|تم التواصل|أخرى','text'],inside(0));
 function pregnancyRow(row){
  const [sex,preg,period]=row.items.slice(-3);
- preg.box.hidden=sex.get()==='ذكر';
+ preg.box.hidden=sex.get()==='ذكر'||(sex.get()!=='أنثى'&&!preg.controls[0].value);
  if(preg.box.hidden)preg.controls[0].value='';
  period.box.hidden=preg.get()!=='نعم';
  if(period.box.hidden)period.controls[0].value='';
@@ -162,6 +167,54 @@ inside(3).insertBefore(contactsC.host,field('الإجراء المنفذ').box);
 inside(3).insertBefore(contacts.host,field('الإجراء المنفذ').box);
 const details=risks.map((x,i)=>repeat(types.split('|')[i],['التاريخ التقريبي','المكان أو المنشأة','صلة بحالات أخرى','ملاحظات'],['text','text',yn,'text'],inside(2),true));
 function show(t,b){const f=field(t);f.box.hidden=!b;f.controls.forEach(x=>x.disabled=!b)}
+// Keep the export keys stable while arranging related inputs together.
+function groupAt(i,title,names){
+ const g=inside(i);
+ if(title)node('div',g,title,'full sub');
+ for(const t of names){if(typeof t!=='string'){g.append(t);continue}
+ const f=field(t);f.sectionName=groups[i];g.append(f.box)}
+}
+groupAt(0,'',['رقم التقصي في حصن بلس','الفيروس','تاريخ البلاغ','تاريخ بدء التقصي','منطقة البلاغ','الجهة المبلّغة','الجهة المسؤولة','اسم المراقب الميداني','تاريخ إنشاء التقصي في حصن']);
+groupAt(0,'بيانات الحالة',['اسم الحالة','رقم الهوية','الجنسية','رقم التواصل','تاريخ الميلاد','العمر بالسنوات','المدينة أو المحافظة','الحي','الجنس','الحمل','مرحلة الحمل','إحالة الحامل إلى الجهة المعنية']);
+groupAt(0,'آخر محاولة تواصل',['تاريخ التواصل','وقت التواصل','وسيلة التواصل','نتيجة التواصل','تفاصيل التواصل الأخرى',calls.host]);
+groupAt(1,'',['مصادر البيانات','مصدر بيانات آخر','سبب الفحص','سبب فحص آخر','تاريخ الفحص','الفئة المستهدفة','تحديد الفئة عالية الخطورة']);
+groupAt(1,'تاريخ الفحوص والتشخيص',['التشخيص السابق','رقم التقصي السابق','تاريخ أول نتيجة إيجابية موثقة','مصدر آخر نتيجة سلبية','نوع آخر فحص سلبي','تاريخ آخر نتيجة سلبية','لقاح التهاب الكبد ب','مصدر توثيق لقاح ب','علاج سابق لالتهاب الكبد ج','سنة إتمام علاج ج إن عُرفت','تعرض للدم بعد العلاج السابق']);
+groupAt(1,'الأعراض وإبلاغ الحالة',['الأعراض كما وردت في حصن','الأعراض','تاريخ بدء الأعراض','أعراض أخرى','الإبلاغ بالنتيجة','تاريخ الإبلاغ بالنتيجة']);
+for(const [i,x] of risks.entries())inside(2).append(field(types.split('|')[i]).box,...(i===11?[field('تحديد التعرض الآخر').box]:[]),details[i].host);
+groupAt(3,'',['توثيق مخالطين رغم تعذر المقابلة',mark,'حالة الحصر','طريقة تسجيل المخالطين','مرجع سجل المخالطين','نوع المخالطة','مخالطة أخرى',contactsB.host,contactsC.host,totalsHeading,'المخالطون دون تكرار','المحالون للتقييم','المفحوصون','النتائج الإيجابية','عدد المخالطات الحوامل']);
+groupAt(3,'',['الإجراء المنفذ','إجراء آخر','الجهة المستلمة','تاريخ الإجراء',linkBox]);
+groupAt(3,'خطة المتابعة الميدانية',['الإجراء القادم','تاريخ المتابعة القادمة','المسؤول عن المتابعة','ملاحظات المتابعة']);
+const followDetails=node('details',inside(3),'','full line');
+node('summary',followDetails,'موعد متابعة الحالة مع المراقب إن وُجد');
+const followInner=node('div',followDetails,'','grid');
+for(const name of ['موعد المتابعة','تاريخ موعد المتابعة']){
+ const f=field(name);f.sectionName=groups[3];followInner.append(f.box)
+}
+field('موعد المتابعة').box.firstChild.textContent='حالة الموعد';
+field('تاريخ موعد المتابعة').box.firstChild.textContent='تاريخ الموعد المتفق عليه';
+field('تاريخ الموعد المحدد').box.firstChild.textContent='تاريخ موعد عيادة العلاج';
+field('تاريخ المتابعة القادمة').box.firstChild.textContent='تاريخ الإجراء القادم للمراقب';
+const ageHint=node('small',field('العمر بالسنوات').box);
+ageHint.id='ageHint';$('#age').setAttribute('aria-describedby','ageHint');
+function todayLocal(){
+ const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+}
+function ageYears(birth,report){
+ const today=todayLocal(),ref=report||today;
+ if(!birth||birth>today||birth>ref||!/^\d{4}-\d{2}-\d{2}$/.test(birth)||!Number.isFinite(Date.parse(birth))||new Date(birth).toISOString().slice(0,10)!==birth)return '';
+ return String(Number(ref.slice(0,4))-Number(birth.slice(0,4))-(ref.slice(5)<birth.slice(5)?1:0))
+}
+function syncAge(){
+ const dob=$('#dob'),age=$('#age'),report=$('#report').value;
+ const err=dob.value>todayLocal()?'تاريخ الميلاد في المستقبل':report&&dob.value>report?'تاريخ الميلاد بعد تاريخ البلاغ':'';
+ dob.setCustomValidity(err);ageHint.classList.toggle('error',!!err);
+ if(dob.value){
+ age.value=ageYears(dob.value,report);age.readOnly=true;age.setCustomValidity('');
+ ageHint.textContent=err||(report?'محسوب في تاريخ البلاغ':'محسوب اليوم مؤقتًا حتى إدخال تاريخ البلاغ')
+ }else{
+ if(age.readOnly)age.value='';age.readOnly=false;ageHint.textContent='يُدخل يدويًا عند تعذّر معرفة تاريخ الميلاد'
+ }
+}
 const routeLabel=node('div',form,'','tip');form.insertBefore(routeLabel,sections[0]);
 const saved=new Map();let lastVirus='';
 const commonInfo=new Set(['تاريخ الميلاد','العمر بالسنوات','الجنس','الحمل']);
@@ -183,7 +236,7 @@ function setRoute(){
  show('لقاح التهاب الكبد ب',b);
  show('مصدر توثيق لقاح ب',b&&!!value('لقاح التهاب الكبد ب')&&value('لقاح التهاب الكبد ب')!=='غير معلوم');
  const male=value('الجنس')==='ذكر';
- show('الحمل',!male);
+ show('الحمل',value('الجنس')==='أنثى'||(!male&&!!$('#pregCase').value));
  if(male)field('الحمل').controls[0].value='';
  for(const name of ['مرحلة الحمل','إحالة الحامل إلى الجهة المعنية']){
  const on=value('الحمل')==='نعم';show(name,on);if(!on)field(name).controls[0].value=''
@@ -214,16 +267,18 @@ function linkage(){
  'الإحالة والحضور واستلام الدواء مراحل منفصلة عن بدء أول جرعة.';
 }
 function refresh(){
- setRoute();linkage();if(!steps().includes(stage))stage=0;
+ setRoute();syncAge();linkage();if(!steps().includes(stage))stage=0;
  const list=steps(),idx=list.indexOf(stage);
  sections.forEach((s,i)=>{s.hidden=i!==stage;navs[i].classList.toggle('on',stage===i);navs[i].hidden=!list.includes(i)});
  next.hidden=stage===3||!$('#virus').value;back.hidden=!stage;
  next.textContent='التالي • '+(navs[list[idx+1]]?.textContent||'');
  msg.textContent=failed()?'تعذّرت المقابلة. سجّل محاولة التواصل والإجراء القادم. يمكنك تحميل البيانات المتاحة.':stage===2?'تظهر تفاصيل كل تعرض عند اختيار نعم. لا يُحتسب الحقل الفارغ إجابة بالنفي.':stage===3?'يمكن تحميل الحالة غير المكتملة لاستكمال المتابعة وفق الإجراءات المعتمدة.':'التغييرات مؤقتة. حمّل الملف قبل مغادرة الصفحة.';
- for(const [t,b] of [['رقم التقصي السابق',value('التشخيص السابق')==='نعم'],['تفاصيل التواصل الأخرى',result()==='أخرى'],['مصدر بيانات آخر',value('مصادر البيانات').includes('أخرى')],['تاريخ الإبلاغ بالنتيجة',value('الإبلاغ بالنتيجة')==='تم'],['تاريخ موعد المتابعة',value('موعد المتابعة')==='محدد'],['سبب فحص آخر',value('سبب الفحص')==='آخر'],['تحديد الفئة عالية الخطورة',value('الفئة المستهدفة')==='عالية الخطورة'],['أعراض أخرى',value('الأعراض').includes('أخرى')],['تاريخ بدء الأعراض',!!value('الأعراض')&&!['لا توجد','غير معلومة'].includes(value('الأعراض'))],['الحمل',value('الجنس')!=='ذكر'],['تحديد التعرض الآخر',risks[11].value==='نعم'],['مخالطة أخرى',value('نوع المخالطة').includes('أخرى')],['إجراء آخر',value('الإجراء المنفذ').includes('آخر')]])show(t,b);
+ for(const [t,b] of [['رقم التقصي السابق',value('التشخيص السابق')==='نعم'],['تفاصيل التواصل الأخرى',result()==='أخرى'],['مصدر بيانات آخر',value('مصادر البيانات').includes('أخرى')],['تاريخ الإبلاغ بالنتيجة',value('الإبلاغ بالنتيجة')==='تم'],['تاريخ موعد المتابعة',value('موعد المتابعة')==='محدد'],['سبب فحص آخر',value('سبب الفحص')==='آخر'],['تحديد الفئة عالية الخطورة',value('الفئة المستهدفة')==='عالية الخطورة'],['أعراض أخرى',value('الأعراض').includes('أخرى')],['تاريخ بدء الأعراض',!!value('الأعراض')&&!['لا توجد','غير معلومة'].includes(value('الأعراض'))],['تحديد التعرض الآخر',risks[11].value==='نعم'],['مخالطة أخرى',value('نوع المخالطة').includes('أخرى')],['إجراء آخر',value('الإجراء المنفذ').includes('آخر')]])show(t,b);
  details.forEach((p,i)=>p.host.hidden=risks[i].disabled||risks[i].value!=='نعم');
  show('توثيق مخالطين رغم تعذر المقابلة',failed());
  const skip=failed()&&value('توثيق مخالطين رغم تعذر المقابلة')!=='نعم';
+ const modeBox=field('طريقة تسجيل المخالطين').controls[0];
+ if(['مكتمل','جارٍ'].includes(value('حالة الحصر'))&&!modeBox.value&&!skip&&!$('#n0').value)modeBox.value='سجل لكل مخالط';
  const mode=value('طريقة تسجيل المخالطين'),individual=mode==='سجل لكل مخالط',none=['لا يوجد مخالطون','لا ينطبق'].includes(value('حالة الحصر'));
  contacts.host.hidden=!individual||none||skip;
  contacts.rows.forEach(pregnancyRow);
@@ -237,6 +292,18 @@ function refresh(){
  if(skip||el===(contacts===contactsB?contactsC.host:contactsB.host)){el.hidden=true;el.querySelectorAll('input,select').forEach(x=>x.disabled=true)}
  else if(el===contacts.host){el.querySelectorAll("input,select").forEach(x=>x.disabled=false)}else if(![contacts.host,field('نوع المخالطة').box,field('مخالطة أخرى').box,field('طريقة تسجيل المخالطين').box].includes(el)){el.hidden=false;el.querySelectorAll('input,select').forEach(x=>x.disabled=false)}
  }
+ for(const name of ['تاريخ إنشاء التقصي في حصن','عامل الخطورة كما ورد في حصن','تاريخ عامل الخطورة في حصن','الأعراض كما وردت في حصن']){
+ const f=field(name);show(name,!!f.controls[0].value||document.activeElement===f.controls[0])
+ }
+ for(const name of ['الجهة المستلمة','تاريخ الإجراء'])show(name,!!value('الإجراء المنفذ')||!!field(name).controls[0].value);
+ const lastNeg=value('مصدر آخر نتيجة سلبية');
+ for(const name of ['نوع آخر فحص سلبي','تاريخ آخر نتيجة سلبية'])show(name,!!field(name).controls[0].value||!!lastNeg&&!['لا توجد','غير معلوم'].includes(lastNeg));
+ show('مرجع سجل المخالطين',!skip&&(!none&&!individual&&!!mode||!!field('مرجع سجل المخالطين').controls[0].value));
+ show('نوع المخالطة',!skip&&!none&&!individual&&(!!mode||field('نوع المخالطة').controls.some(x=>x.checked)));
+ show('مخالطة أخرى',!skip&&!none&&!individual&&value('نوع المخالطة').includes('أخرى'));
+ totalsHeading.hidden=skip||none||!mode;
+ totalsHeading.textContent=individual?'إجمالي المخالطين من السجل الفردي':'أعداد المخالطين';
+ for(let i=0;i<4;i++)$('#n'+i).closest('label').style.display=none||(!mode&&!$('#n'+i).value)?'none':'';
  show('عدد المخالطات الحوامل',!skip&&!none&&mode==='أعداد إجمالية');
  for(const p of [contactsB,contactsC])for(const row of p.rows)for(const item of row.items)for(const x of item.controls)x.disabled=p.host.hidden||item.box.hidden;
  progress()
@@ -249,7 +316,7 @@ function tableData(){
  tables.push(make(['العامل',...details[0].names],details.flatMap(p=>records(p).map(r=>[p.title,...r.items.map(f=>f.get())]))));
  tables.forEach(t=>t[0][0]='رقم التقصي');return tables
 }
-const mapH={'ID Type':'نوع الهوية','Candidate NID':'رقم الهوية','Candidate Name':'اسم الحالة','Investigation':'رقم التقصي في حصن بلس','Creation Date':'تاريخ إنشاء التقصي في حصن','Report Date':'تاريخ البلاغ','Disease':'الفيروس','ReportingOrganizationSource':'الجهة المبلّغة','Reporting Organization Region':'منطقة البلاغ','Responsible Organization Source':'الجهة المسؤولة','DATEOFBIRTH':'تاريخ الميلاد','Age':'العمر بالسنوات','Gender':'الجنس','Nationality':'الجنسية','PHONENUMBER':'رقم التواصل','Sign Symptoms Date':'تاريخ بدء الأعراض','Risk Factor':'عامل الخطورة كما ورد في حصن','Risk Factor Date':'تاريخ عامل الخطورة في حصن','Sign Symptoms':'الأعراض كما وردت في حصن'};
+const mapH={'Candidate NID':'رقم الهوية','Candidate Name':'اسم الحالة','Investigation':'رقم التقصي في حصن بلس','Creation Date':'تاريخ إنشاء التقصي في حصن','Report Date':'تاريخ البلاغ','Disease':'الفيروس','ReportingOrganizationSource':'الجهة المبلّغة','Reporting Organization Region':'منطقة البلاغ','Responsible Organization Source':'الجهة المسؤولة','DATEOFBIRTH':'تاريخ الميلاد','Age':'العمر بالسنوات','Gender':'الجنس','Nationality':'الجنسية','PHONENUMBER':'رقم التواصل','Sign Symptoms Date':'تاريخ بدء الأعراض','Risk Factor':'عامل الخطورة كما ورد في حصن','Risk Factor Date':'تاريخ عامل الخطورة في حصن','Sign Symptoms':'الأعراض كما وردت في حصن'};
 const startGrid=inside(0),imp=node('details',startGrid,'','full line');startGrid.insertBefore(imp,startGrid.firstChild);
 node('summary',imp,'تعبئة من استخراج حصن • اختياري');node('p',imp,'الصق صف العناوين وصف حالة واحدة من Excel. تُملأ الحقول الفارغة فقط. استخدم تواريخ بصيغة سنة-شهر-يوم.');
 const paste=node('textarea',imp);paste.placeholder='صف العناوين ثم صف البيانات';paste.dir='ltr';paste.autocomplete='off';paste.spellcheck=false;paste.style.cssText='width:100%;height:68px;border:1px solid #b9cfd2;border-radius:8px;padding:8px;margin:8px 0';
@@ -265,6 +332,7 @@ function importRow(){
  for(const [key,t] of Object.entries(mapH)){
  const f=field(t),el=f.controls[0];let v=raw(key);if(!v||/^(N\/A|null|-)$/i.test(v))continue;
  if(key==='Investigation')v=code;
+ if(key==='Age'&&($('#dob').value||toSet.some(([e])=>e===$('#dob'))))continue;
  if(key==='Gender')v=({'male':'ذكر','female':'أنثى','انثى':'أنثى','m':'ذكر','f':'أنثى'})[v.toLowerCase()]||v;
  if(key==='Disease'){const b=v==='B'||/HBV|hepatitis\s*b\b|(?:^|\s)ب(?:$|\s|\))|\(ب\)/i.test(v),c=v==='C'||/HCV|hepatitis\s*c\b|(?:^|\s)ج(?:$|\s|\))|\(ج\)/i.test(v);v=b===c?'':b?'ب':'ج';if(!v||el.value&&v!==el.value){hint.textContent='تعذر مطابقة نوع الفيروس. راجع عمود Disease قبل النقل.';return}}
  if(['Candidate NID','Age','PHONENUMBER'].includes(key))v=digits(v);
@@ -367,7 +435,7 @@ function assess(r){
  if(blocked(d)){req.push('الإجراء القادم');if(d['الإجراء القادم']!=='لا يوجد')req.push(DUE)}
  else{
  req.push('الجنس','الجنسية','سبب الفحص','الأعراض','مصادر البيانات','حالة الحصر');
- if(!n('تاريخ الميلاد'))req.push('العمر بالسنوات');
+ req.push(n('العمر بالسنوات')?'العمر بالسنوات':'تاريخ الميلاد');
  for(const t of riskList.filter((_,i)=>i<12||(d[V]==='ب'?i<14:i>=14))) {
  req.push(t);hit(d[t]==='نعم'&&!r.exposures.some(a=>a['العامل']===t&&Object.values(a).some(x=>x&&x!==t)),t,'تعرّض دون تفاصيل')}
  if(['مكتمل','جارٍ'].includes(d['حالة الحصر']))req.push(TOTAL,SCREEN);
@@ -375,7 +443,7 @@ function assess(r){
  }
  let done=0;for(const k of req){if(n(k)&&d[k]!=='لم يُقيّم')done++;else issues.push([k,n(k)?'لم يُقيّم':'غير مكتمل'])}
  hit(n(INV)&&!/^INV\d+$/.test(d[INV]),INV,'صيغة غير صحيحة');
- hit(n(ID)&&(/وطنية|إقامة|مواطن|مقيم/.test(d['نوع الهوية']||'')||!d['نوع الهوية'])&&!/^[0-9]{10}$/.test(d[ID]),ID,'راجع طول الهوية ونوعها');
+ hit(n(ID)&&!/^[0-9]{10}$/.test(d[ID]),ID,'راجع عدد أرقام الهوية');
  hit(n('رقم التواصل')&&!/^(?:05\d{8}|(?:\+|00)?9665\d{8}|0\d{9})$/.test(d['رقم التواصل'].replace(/[\s-]/g,'')),'رقم التواصل','تحقق من صيغة الرقم');
  for(const [a,b] of [['تاريخ بدء التقصي',DATE],['تاريخ التواصل','تاريخ الميلاد'],[DATE,'تاريخ الميلاد'],['تاريخ حضور العيادة','تاريخ الإحالة']])hit(n(a)&&n(b)&&d[a]<d[b],a,'يسبق '+b);
  for(const [a,b] of [[SCREEN,TOTAL],[POS,SCREEN],['المحالون للتقييم',TOTAL]])hit(n(a)&&n(b)&&+d[a]>+d[b],a,'العدد أكبر من '+b);
@@ -429,6 +497,10 @@ async function readBook(file){
  const rows=tables['بيانات الحالة'];if(!rows?.length)throw Error('لا توجد ورقة بيانات الحالة. اختر مخرجات الاستمارة.');
  return rows.map((d,i)=>{
  if(!['ب','ج'].includes(d[V]))throw Error('نوع الفيروس غير محدد في الصف '+(i+2));
+ if(d['تاريخ الميلاد']){
+ const years=ageYears(d['تاريخ الميلاد'],d[DATE]);
+ if(years!=='')d['العمر بالسنوات']=years
+ }
  const code=d[KEY];delete d[KEY];if(d[INV])d[INV]=d[INV].toUpperCase();
  const children=name=>(tables[name]||[]).filter(x=>code?x[KEY]===code:rows.length===1||x['رقم التقصي']===d[INV]).map(x=>{const a={...x};delete a[KEY];delete a['رقم التقصي'];delete a[V];return a});
  const calls=children('التواصل');if(d[CALL]&&calls.at(-1)?.['النتيجة']===d[CALL]&&seq(calls.at(-1)['التاريخ'])===seq(d['تاريخ التواصل']))calls.pop();
@@ -452,6 +524,7 @@ function putField(f,v){
 function fillCase(r){
  reset();$('#virus').value=r.d[V];refresh();
  fields.forEach(f=>putField(f,r.d[f.title]));
+ followDetails.open=!!r.d['موعد المتابعة'];
  for(const [p,arr] of [[calls,r.calls],[contacts,r.contacts]])for(const a of arr){
  const row=p.append();row.items.forEach(f=>putField(f,a[f.title]??(f.title==='فحص HBsAg'||f.title==='حالة الفحص الموثق'?a['الفحص']:'')))}
  for(const a of r.exposures){const row=details.find(p=>p.title===a['العامل'])?.rows[0];if(row)row.items.forEach(f=>putField(f,a[f.title]))}
