@@ -433,17 +433,32 @@ ageHint.id='ageHint';$('#age').setAttribute('aria-describedby','ageHint');
 function todayLocal(){
  const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
 }
-function ageYears(birth,report){
+const yearsKey='العمر بالسنوات';
+const ageLabel=field(yearsKey).box.firstChild;
+function preciseAge(birth,report){
  const today=todayLocal(),ref=report||today;
- if(!birth||birth>today||birth>ref||!/^\d{4}-\d{2}-\d{2}$/.test(birth)||!Number.isFinite(Date.parse(birth))||new Date(birth).toISOString().slice(0,10)!==birth)return '';
- return String(Number(ref.slice(0,4))-Number(birth.slice(0,4))-(ref.slice(5)<birth.slice(5)?1:0))
+ if(!birth||birth>today||birth>ref||![birth,ref].every(t=>/^\d{4}-\d{2}-\d{2}$/.test(t)&&Number.isFinite(Date.parse(t))&&new Date(t).toISOString().slice(0,10)===t))return null;
+ const [by,bm,bd]=birth.split('-').map(Number),[ry,rm,rd]=ref.split('-').map(Number);
+ const lastDay=new Date(Date.UTC(ry,rm,0)).getUTCDate();
+ const months=(ry-by)*12+rm-bm-Number(rd<Math.min(bd,lastDay));
+ const years=String(Math.floor(months/12));
+ if(months>=12)return {label:yearsKey,value:years,years};
+ if(months>0)return {label:'العمر بالشهور',value:String(months),years};
+ return {label:'العمر بالأيام',value:String((Date.parse(ref)-Date.parse(birth))/86400000),years}
+}
+function ageYears(birth,report){return preciseAge(birth,report)?.years??''}
+function displayAnswer(d,title){
+ const age=title===yearsKey?preciseAge(d['تاريخ الميلاد'],d['تاريخ البلاغ']):null;
+ return {'الحقل':age?.label??title,'الإجابة':age?.value??d[title]}
 }
 function syncAge(){
  const dob=$('#dob'),age=$('#age'),report=$('#report').value;
  const err=dob.value>todayLocal()?'تاريخ الميلاد في المستقبل':report&&dob.value>report?'تاريخ الميلاد بعد تاريخ البلاغ':'';
  dob.setCustomValidity(err);ageHint.classList.toggle('error',!!err);
+ const computed=preciseAge(dob.value,report);
+ ageLabel.nodeValue=computed?.label??yearsKey;
  if(dob.value){
- age.value=ageYears(dob.value,report);age.readOnly=true;age.setCustomValidity('');
+ age.value=computed?.value??'';age.readOnly=true;age.setCustomValidity('');
  ageHint.textContent=err||(report?'محسوب في تاريخ البلاغ':'محسوب اليوم مؤقتًا حتى إدخال تاريخ البلاغ')
  }else{
  if(age.readOnly)age.value='';age.readOnly=false;ageHint.textContent='يُدخل يدويًا عند تعذّر معرفة تاريخ الميلاد'
@@ -699,7 +714,7 @@ function workbook(items=[snapshot()]){
  if(prop==='calls'&&d[CALL])arr.push(Object.fromEntries(calls.names.map((k,j)=>[k,d[['تاريخ التواصل','وقت التواصل','وسيلة التواصل',CALL,'تفاصيل التواصل الأخرى'][j]]])));
  return arr.map(row=>({...row,[KEY]:codes[i],'رقم التقصي':d[INV],[V]:d[V]}))}));
  const sheets=[matrix([...caseCols,KEY],main),
- matrix([KEY,'القسم','الحقل','الإجابة'],main.flatMap(d=>fields.filter(f=>caseCols.includes(f.title)&&(single||d[f.title])).map(f=>({[KEY]:d[KEY],'القسم':linkFields.includes(f)?'الربط بالعلاج':f.sectionName,'الحقل':f.title,'الإجابة':d[f.title]})))),
+ matrix([KEY,'القسم','الحقل','الإجابة'],main.flatMap(d=>fields.filter(f=>caseCols.includes(f.title)&&(single||d[f.title])).map(f=>({[KEY]:d[KEY],'القسم':linkFields.includes(f)?'الربط بالعلاج':f.sectionName,...displayAnswer(d,f.title)})))),
  detail('calls',calls.names),detail('contacts',[...new Set(items.flatMap(r=>r.d[V]==='ب'?contactsB.names:contactsC.names))]),detail('exposures',['العامل',...details[0].names]),
  matrix(Object.keys(mapH),main.map(d=>Object.fromEntries(Object.entries(mapH).map(([k,v])=>[k,d[v]])))),
  matrix([KEY,INV,V,DATE,...linkFields.map(f=>f.title),'الإجراء القادم',DUE,'المسؤول عن المتابعة'],main)];
@@ -831,6 +846,7 @@ function snapshot(){
  const obj=([heads,...rows])=>rows.map(row=>Object.fromEntries(heads.slice(1).map((k,i)=>[k,row[i+1]]).filter(p=>seq(p[1]))));
  const [callsData,people,ex]=tableData().map(obj);if(result())callsData.pop();
  const d=Object.fromEntries(fields.map(f=>[f.title,f.get()]).filter(p=>seq(p[1])));
+ if(d['تاريخ الميلاد'])d[yearsKey]=ageYears(d['تاريخ الميلاد'],d['تاريخ البلاغ']);
  return {d,calls:callsData,contacts:people,exposures:ex}
 }
 function putField(f,v){
