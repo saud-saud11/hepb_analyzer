@@ -557,7 +557,7 @@ function tableData(){
  tables.forEach(t=>t[0][0]='رقم التقصي');return tables
 }
 const mapH={'Candidate NID':'رقم الهوية','Candidate Name':'اسم الحالة','Investigation':'رقم التقصي في حصن بلس','Creation Date':'تاريخ إنشاء التقصي في حصن','Report Date':'تاريخ البلاغ','Disease':'الفيروس','ReportingOrganizationSource':'الجهة المبلّغة','Reporting Organization Region':'منطقة البلاغ','Responsible Organization Source':'الجهة المسؤولة','DATEOFBIRTH':'تاريخ الميلاد','Age':'العمر بالسنوات','Gender':'الجنس','Nationality':'الجنسية','PHONENUMBER':'رقم التواصل','Sign Symptoms Date':'تاريخ بدء الأعراض','Risk Factor':'عامل الخطورة كما ورد في حصن','Risk Factor Date':'تاريخ عامل الخطورة في حصن','Sign Symptoms':'الأعراض كما وردت في حصن'};
-const startGrid=inside(0),imp=node('details',startGrid,'','full line');startGrid.insertBefore(imp,startGrid.querySelector('.sub'));
+const startGrid=inside(0),imp=node('details',startGrid,'','full line');imp.hidden=true;startGrid.insertBefore(imp,startGrid.querySelector('.sub'));
 node('summary',imp,'تعبئة من استخراج حصن • اختياري');node('p',imp,'الصق صف العناوين وصف حالة واحدة من Excel. تُملأ الحقول الفارغة وتُحدّث منطقة البلاغ الافتراضية من حصن. استخدم تواريخ بصيغة سنة-شهر-يوم.');
 const paste=node('textarea',imp);paste.placeholder='صف العناوين ثم صف البيانات';paste.dir='ltr';paste.autocomplete='off';paste.spellcheck=false;paste.style.cssText='width:100%;height:68px;border:1px solid #b9cfd2;border-radius:8px;padding:8px;margin:8px 0';
 const hint=node('p',imp);hint.setAttribute('role','status');
